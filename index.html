@@ -3,6 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Arranque sin saltos: decide el idioma antes del primer pintado y oculta
+   los textos traducibles hasta que se apliquen (solo si no es inglés). */
+(function(){var d=document.documentElement,L='en';
+  try{var sv=localStorage.getItem('ins_lang'),nv=(navigator.language||'').slice(0,2).toLowerCase();
+    if(['en','es','de','fr'].indexOf(sv)>-1)L=sv;else if(['es','de','fr'].indexOf(nv)>-1)L=nv;}catch(e){}
+  d.lang=L;d.className+=' boot'+(L!=='en'?' i18n-wait':'');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap">
+<link rel="preload" as="image" href="images/astronaut.png" fetchpriority="high">
 <title>I Need Space</title>
 <!-- ===== Vista previa al compartir (LinkedIn, WhatsApp, X, Facebook…) ===== -->
 <meta name="description" content="Space psychology for everyone: how the human mind adapts to spaceflight, plus interactive maps of every mission to the Moon and Mars.">
@@ -42,7 +54,6 @@
    Century Gothic / Avant Garde son las alternativas más cercanas).
    Jost se carga desde Google Fonts como sustituto geométrico fiel.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 :root{
   --deep:        #05080f;   /* fondo más profundo */
@@ -125,6 +136,9 @@ body.sectioned .page-section.active{
 }
 body.sectioned #cuerpo.active{overflow:visible}
 @keyframes sectionFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* primera carga: la sección inicial aparece ya en su sitio, sin animación */
+html.boot body.sectioned .page-section.active{animation:none}
+html.i18n-wait [data-i18n],html.i18n-wait [data-i18n-html]{visibility:hidden}
 /* Scrollbar minimalista (modo oscuro, casi imperceptible) */
 body.sectioned .page-section.active::-webkit-scrollbar{width:6px}
 body.sectioned .page-section.active::-webkit-scrollbar-track{background:transparent}
@@ -1279,7 +1293,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 
 </style>
 </head>
-<body>
+<body class="sectioned">
 <canvas id="starfield"></canvas>
 
 <div class="page">
@@ -1291,7 +1305,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
   </div>
   <button class="nav-toggle" aria-label="Menu" id="navToggle">☰</button>
   <nav class="site" id="siteNav">
-    <a href="#cuerpo" data-i18n="navBody">to think</a>
+    <a href="#cuerpo" class="current" data-i18n="navBody">to think</a>
     <a href="#saber" data-i18n="navKnow">to explore</a>
     <a href="#ser-astronauta" data-i18n="navBecome">to learn</a>
     <a href="#recorrido" data-i18n="navTour">to travel</a>
@@ -1304,7 +1318,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 </header>
 
 <!-- ============ HERO + INFOGRAFÍA ============ -->
-<section class="hero wrap page-section" id="cuerpo">
+<section class="hero wrap page-section active" id="cuerpo">
   <div class="hero-copy">
     <h1 data-i18n-html="heroTitle">What happens to a <em>human</em> body when it leaves Earth</h1>
     <p class="lede" data-i18n="heroLede">In microgravity, the body completely reorganises itself within&nbsp;hours.</p>
@@ -1320,7 +1334,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
     <!-- Cuerpo del astronauta: imagen + puntos se mueven JUNTOS -->
     <div id="astroBody">
       <!-- Foto real del astronauta (incrustada, fondo transparente) -->
-      <img id="astronaut" alt="Astronaut floating in a spacesuit" src="images/astronaut.png">
+      <img id="astronaut" alt="Astronaut floating in a spacesuit" src="images/astronaut.png" fetchpriority="high" width="520" height="516">
       
       <!-- Puntos anclados a zonas anatómicas reales de la pose flotante -->
       <button class="body-point" style="left:69%;top:18%" data-tip-side="left" tabindex="0" aria-label="Head fluids" data-topic="fluids">
@@ -1357,7 +1371,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 </div>
 
 <!-- ============ VENTANA: TARJETA NASA (esquina sup. derecha) ============ -->
-<div class="floating" id="astro-card">
+<div class="floating min" id="astro-card">
   <div class="pill" id="pillCard"><span class="pdot sky"></span><span data-i18n="pillCard">Astronaut of the day</span></div>
   <div class="id-card">
     <div class="id-top">
@@ -1392,7 +1406,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 </div>
 
 <!-- ============ VENTANA: ISS (esquina inf. izquierda) ============ -->
-<div class="floating" id="iss-window">
+<div class="floating min" id="iss-window">
   <div class="pill" id="pillIss"><span class="pdot"></span><span data-i18n="pillIss">ISS live</span></div>
   <div class="iss-panel">
     <div class="iss-top">
@@ -1666,10 +1680,6 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 
 </div><!-- /page -->
 
-<!-- Globe.gl (bundles Three.js) — powers the navigable 3D Earth & Moon in "To Explore" -->
-<script src="lib/globe.gl.min.js"></script>
-<!-- Planet textures embedded as data URIs so WebGL works even when opened as a local file (file://) -->
-<script src="lib/textures.js"></script>
 <script>
 /* =====================================================================
    0. INTERNACIONALIZACIÓN (i18n)
@@ -2089,9 +2099,8 @@ const I18N = {
     footer:"Médiation sur l’humain dans l’espace"
   }
 };
-let LANG='en';
-try{ const sv=localStorage.getItem('ins_lang'); const nav=(navigator.language||'').slice(0,2).toLowerCase();
-  if(['en','es','de','fr'].includes(sv)) LANG=sv; else if(['es','de','fr'].includes(nav)) LANG=nav; }catch(e){}
+let LANG=document.documentElement.lang||'en';
+if(!['en','es','de','fr'].includes(LANG)) LANG='en';
 function t(key){const d=I18N[LANG]||I18N.en; return d[key]!=null?d[key]:(I18N.en[key]!=null?I18N.en[key]:key);}
 function tr(o){return o==null?'':(o[LANG]!=null?o[LANG]:o.en);}
 function applyLang(){
@@ -2111,10 +2120,19 @@ function applyLang(){
   if(sw){
     sw.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false'));
   }
+  document.documentElement.classList.remove('i18n-wait');
   // notificar a los módulos dinámicos
   document.dispatchEvent(new CustomEvent('langchange'));
 }
+// Traducir ya los textos estáticos, antes de descargar las librerías pesadas
+applyLang();
 
+</script>
+<!-- Globe.gl (bundles Three.js) — powers the navigable 3D Earth & Moon in "To Explore" -->
+<script src="lib/globe.gl.min.js"></script>
+<!-- Planet textures embedded as data URIs so WebGL works even when opened as a local file (file://) -->
+<script src="lib/textures.js"></script>
+<script>
 /* =====================================================================
    1. CAMPO DE ESTRELLAS
    Foto real de la Vía Láctea como fondo (CSS). Encima, un canvas fijo con
@@ -2296,7 +2314,7 @@ function applyLang(){
     (function loop(){
       if(dragging)return;
       t+=0.02*(window.INS_FLOAT||1);
-      px=Math.sin(t)*6; py=Math.cos(t*0.8)*8; rot=Math.sin(t*0.6)*3;
+      px=Math.sin(t)*6; py=Math.sin(t*0.8)*8; rot=Math.sin(t*0.6)*3;
       setPos();
       raf=requestAnimationFrame(loop);
     })();
@@ -5314,6 +5332,7 @@ void main(){
       const id=a.getAttribute('href').slice(1);
       if(sections.some(s=>s.id===id)){
         e.preventDefault();
+        document.documentElement.classList.remove('boot');
         show(id);
         // cerrar menú móvil si está abierto
         const nav=document.getElementById('siteNav');
