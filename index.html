@@ -740,43 +740,12 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .res-item .src{font-size:.7rem;color:var(--ink-faint);margin-top:11px;letter-spacing:.05em}
 
 /* ============================================================
-   X FEED + NOTICIAS
+   NOTICIAS (to know)
    ============================================================ */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
-
-.x-feed{display:flex;flex-direction:column;gap:14px}
-.x-card{
-  background:rgba(15,29,56,.55);border:1px solid var(--line);
-  border-radius:14px;padding:16px 18px;transition:.2s;
-}
-.x-card:hover{border-color:var(--sky-dim);background:rgba(22,40,74,.7)}
-.x-card .x-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-.x-card .x-avatar{width:42px;height:42px;border-radius:50%;flex:none;background:var(--navy-3);object-fit:cover;border:1px solid var(--line)}
-.x-card .x-id{flex:1;min-width:0}
-.x-card .x-name{font-size:.9rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:5px}
-.x-card .x-handle{font-size:.76rem;color:var(--ink-faint);font-weight:300}
-.x-card .x-logo{margin-left:auto;color:var(--ink-faint);font-weight:700;font-size:1rem;flex:none}
-.x-card .x-text{font-size:.88rem;color:var(--ink-soft);font-weight:300;line-height:1.5}
-.x-card .x-cta{margin-top:11px;font-size:.74rem;letter-spacing:.06em;color:var(--sky);font-weight:500}
-
-.news-feed{display:flex;flex-direction:column;gap:13px}
-.news-item{
-  display:flex;gap:14px;align-items:flex-start;
-  background:rgba(15,29,56,.45);border:1px solid var(--line);
-  border-radius:12px;padding:15px 17px;transition:.2s;
-}
-.news-item:hover{background:rgba(22,40,74,.7);border-color:var(--sky-dim)}
-.news-item .news-src{
-  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
-  color:#04101f;background:var(--sky);padding:4px 8px;border-radius:6px;flex:none;margin-top:2px;
-}
-.news-item .news-body h5{font-size:.95rem;font-weight:500;color:var(--ink);line-height:1.3;margin-bottom:5px}
-.news-item .news-body p{font-size:.78rem;font-weight:300}
 .news-disclaimer{font-size:.72rem;color:var(--ink-faint);margin-top:16px;font-weight:300;font-style:italic}
 
 /* ============================================================
-   TO LEARN + TO FOLLOW COMPACTAS (caben sin scroll)
+   TO LEARN + TO KNOW COMPACTAS (caben sin scroll)
    Los espacios y tamaños dependen también del alto de la ventana (vh).
    ============================================================ */
 #ser-astronauta.page-section,#voces.page-section{padding-top:clamp(14px,4vh,48px);padding-bottom:clamp(10px,2vh,28px)}
@@ -807,31 +776,9 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .result-level{font-size:clamp(1.15rem,3vh,1.5rem);margin-bottom:clamp(4px,1.2vh,12px)}
 .result-text{max-width:80ch;font-size:clamp(.86rem,2vh,.98rem);margin-bottom:clamp(10px,2.2vh,24px)}
 #ser-astronauta .news-disclaimer{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(.66rem,1.55vh,.74rem);line-height:1.4}
-/* to follow: dos columnas de la misma altura */
-#voces .split{gap:clamp(18px,2.4vw,30px);align-items:stretch}
-#voces .x-feed{display:grid;grid-auto-rows:1fr;gap:clamp(8px,1.4vh,14px)}
-#voces .x-card{padding:clamp(9px,1.7vh,16px) 16px;display:flex;flex-direction:column;justify-content:center}
-#voces .x-card .x-head{margin-bottom:clamp(5px,1vh,10px)}
-#voces .x-card .x-avatar{width:clamp(32px,5vh,42px);height:clamp(32px,5vh,42px)}
-#voces .x-card .x-text{font-size:clamp(.8rem,1.9vh,.88rem);line-height:1.42}
-#voces .x-card .x-cta{margin-top:clamp(4px,1vh,11px);font-size:.72rem}
-#voces .news-feed{gap:0}
-#voces .news-feed .section-head{margin-bottom:clamp(6px,1.2vh,12px) !important}
-#voces .news-feed h3{font-size:clamp(1rem,2.6vh,1.25rem) !important;margin:0}
-#newsFeed{display:grid;gap:clamp(6px,1.1vh,12px);align-content:space-between;flex:1}
-#voces .news-item{padding:clamp(7px,1.3vh,14px) 14px;align-items:center}
-#voces .news-item .news-src{margin:0;width:82px;text-align:center;padding:4px 4px}
-#voces .news-item .news-body h5{font-size:clamp(.84rem,1.95vh,.95rem);margin-bottom:2px;line-height:1.25}
-#voces .news-item .news-body p{font-size:clamp(.74rem,1.65vh,.8rem);line-height:1.35}
-#voces .news-disclaimer{margin-top:clamp(5px,1.1vh,12px);font-size:clamp(.64rem,1.45vh,.72rem);line-height:1.35}
-@media(max-height:720px) and (min-width:761px){ #voces .split{align-items:start} #voces .x-feed{grid-auto-rows:auto} }
-@media(max-height:660px) and (min-width:761px){
-  #voces .x-card .x-cta{margin-top:3px} #voces .split{gap:20px}
-  #voces .news-item{padding:6px 12px} #newsFeed{gap:6px}
-}
 @media(max-width:760px){
   /* en móvil los botones flotantes tapaban texto: aquí solo se ven en To think */
-  body:has(#ser-astronauta.active) .floating.min,body:has(#voces.active) .floating.min{display:none}
+  body:has(#ser-astronauta.active) .floating.min,body:has(#newsletter.active) .floating.min{display:none}
   #ser-astronauta .section-head h2,#voces .section-head h2{font-size:1.4rem;line-height:1.2}
   #ser-astronauta .section-head p,#voces .section-head p{font-size:.84rem;line-height:1.35}
   .quiz-card{padding:14px 15px;border-radius:14px}
@@ -843,17 +790,6 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
   #ser-astronauta .tab-btn{padding:7px 4px;font-size:.62rem;letter-spacing:.03em;flex:1 1 auto}
   #ser-astronauta .news-disclaimer{font-size:.6rem;line-height:1.28;margin-top:8px}
   #ser-astronauta .res-item{padding:14px 16px}
-  /* cuentas de X: fila que se desliza con el dedo */
-  #voces .split{display:block}
-  #voces .x-feed{grid-auto-flow:column;grid-auto-rows:auto;grid-auto-columns:80%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px;scroll-padding:0 20px}
-  #voces .x-feed::-webkit-scrollbar{display:none}
-  #voces .x-card{scroll-snap-align:start;padding:11px 14px}
-  #voces .x-card .x-head{margin-bottom:6px}#voces .x-card .x-text{font-size:.8rem}#voces .x-card .x-cta{margin-top:6px}
-  #newsFeed{gap:7px}
-  #voces .news-item{padding:8px 11px;gap:11px}
-  #voces .news-item .news-src{width:66px;font-size:.5rem;letter-spacing:.05em}
-  #voces .news-item .news-body h5{font-size:.82rem;margin-bottom:1px}#voces .news-item .news-body p{font-size:.72rem;line-height:1.28}
-  #voces .news-disclaimer{font-size:.6rem;margin-top:8px}
 }
 @media(max-width:760px) and (max-height:900px){ #voces .news-item .news-body p{display:none} #voces .news-item{padding:10px 11px} }
 @media(max-width:760px) and (max-height:720px){
@@ -861,12 +797,45 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
   .quiz-question{font-size:.9rem;margin-bottom:9px}
   #ser-astronauta .section-head h2,#voces .section-head h2{font-size:1.15rem}
   #voces .wrap>.section-head p{display:none}
-  #voces .news-item{padding:6px 11px} #newsFeed{gap:5px} #voces .news-item .news-body h5{font-size:.78rem}
-  #voces .x-feed{margin-bottom:10px} #voces .news-disclaimer{font-size:.56rem;margin-top:6px}
   .result-ring{width:96px;height:96px} .result-ring .pct{font-size:1.5rem} .result-text{line-height:1.4}
   .quiz-opts{gap:5px}.quiz-opt{padding:6px 11px;font-size:.78rem}
 }
 
+/* to know: selección traducida a la izquierda, titulares automáticos a la derecha */
+#voces .know{display:grid;grid-template-columns:1fr;gap:clamp(16px,2vw,28px)}
+#voces .know.has-live{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+#newsFeed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vh,16px)}
+#voces .has-live #newsFeed{grid-template-columns:repeat(2,minmax(0,1fr))}
+.news-item{display:flex;flex-direction:column;gap:clamp(3px,.8vh,8px);text-decoration:none;
+  background:rgba(15,29,56,.55);border:1px solid var(--line);border-radius:14px;
+  padding:clamp(8px,1.7vh,18px) clamp(12px,1.2vw,18px);transition:.2s}
+.news-item:hover,.news-item:focus-visible{background:rgba(22,40,74,.7);border-color:var(--sky-dim)}
+.news-meta{display:flex;align-items:center;gap:10px;font-size:clamp(.66rem,1.5vh,.74rem);color:var(--ink-faint)}
+.news-src{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#04101f;background:var(--sky);padding:2px 8px;border-radius:6px}
+.news-item h4{font-size:clamp(.88rem,2.15vh,1.08rem);font-weight:500;color:#fff;line-height:1.25;margin:0;text-wrap:balance}
+.news-item p{font-size:clamp(.76rem,1.75vh,.9rem);font-weight:300;line-height:1.4;color:var(--ink-soft);margin:0;max-width:none}
+.live{border-left:1px solid var(--line);padding-left:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;min-width:0}
+.live[hidden]{display:none}
+.live h3{font-size:clamp(.95rem,2.4vh,1.15rem);margin:0 0 clamp(4px,1vh,10px);color:#fff;font-weight:500}
+#liveList{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.live-item{display:block;text-decoration:none;padding:clamp(4px,.95vh,11px) 0;border-top:1px solid var(--line)}
+.live-item b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:clamp(.78rem,1.8vh,.92rem);line-height:1.3;color:var(--ink);transition:.2s}
+.live-item:hover b,.live-item:focus-visible b{color:var(--sky)}
+.live-item span{display:block;margin-top:2px;font-size:clamp(.64rem,1.4vh,.72rem);color:var(--ink-faint)}
+.live-note{font-size:clamp(.62rem,1.4vh,.7rem) !important;color:var(--ink-faint);font-weight:300;line-height:1.35;margin:clamp(4px,1vh,10px) 0 0;max-width:none}
+#voces .news-disclaimer{margin-top:clamp(6px,1.3vh,14px);font-size:clamp(.64rem,1.45vh,.72rem);line-height:1.35;max-width:none}
+@media(max-height:680px) and (min-width:761px){ .live-item:nth-child(n+6){display:none} }
+@media(max-width:760px){
+  #voces .know,#voces .know.has-live{display:block}
+  #newsFeed,#voces .has-live #newsFeed{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px;scroll-padding:0 20px}
+  #newsFeed::-webkit-scrollbar{display:none}
+  .news-item{scroll-snap-align:start;padding:13px 15px}
+  .live{border-left:0;padding-left:0}.live-item{padding:5px 0}
+  .live-item:nth-child(n+5){display:none}
+}
+@media(max-width:760px) and (max-height:720px){ .live-item:nth-child(n+4){display:none} }
+/* en ventanas bajas o estrechas las pastillas flotantes taparían texto */
+@media(max-height:760px),(max-width:1100px){ body:has(#voces.active) .floating.min{display:none} }
 /* ============================================================
    STREET VIEW ISS
    ============================================================ */
@@ -943,15 +912,6 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .lit-book .lb-tag{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;margin-top:8px}
 
 
-.newsletter{position:relative;padding-bottom:0 !important}
-.nl-helmet{display:block;width:min(620px,92vw);max-width:100%;height:auto;margin:30px auto 0;margin-bottom:0 !important}
-/* Letter comes before the subscribe block; astronaut pinned to the very
-   bottom of the section (footer-style) instead of floating with a gap. */
-body.sectioned #newsletter.page-section.active{ display:flex; flex-direction:column; align-items:center }
-body.sectioned #newsletter.page-section.active .nl-helmet{ margin-top:auto !important }
-/* Guarantee breathing room between the subscribe box and the helmet even when
-   the section has to scroll (auto margin collapses to 0 in that case). */
-#newsletter .wrap{ margin-bottom:clamp(34px,5vh,64px) }
 .nl-letter{ text-align:left; max-width:940px; margin:0 auto 40px; padding-bottom:34px; border-bottom:1px solid var(--line);
   column-count:2; column-gap:46px }
 .nl-letter .eyebrow{ display:block; margin-bottom:10px; column-span:all }
@@ -987,6 +947,32 @@ body.sectioned #newsletter.page-section.active .nl-helmet{ margin-top:auto !impo
 .nl-note.ok{color:#3ee08a}.nl-note.err{color:#ff9d7a}
 .nl-hp{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0}
 .nl-form.busy button{opacity:.6;pointer-events:none}
+/* to wonder: mismo margen superior que to learn / to know y la suscripción
+   justo debajo de la carta, a la vista sin hacer scroll */
+#newsletter.page-section{padding-top:clamp(14px,4vh,48px);padding-bottom:clamp(10px,2vh,28px)}
+#newsletter .wrap{width:100%}
+.nl-letter p{max-width:none;margin-left:0;margin-right:0}
+@media(min-width:761px){
+  .nl-letter{max-width:1120px;margin-bottom:clamp(10px,2.4vh,28px);padding-bottom:clamp(8px,1.8vh,22px);column-gap:clamp(28px,3.4vw,52px)}
+  .nl-letter h3{font-size:clamp(1.35rem,4.4vh,2.3rem);margin-bottom:clamp(8px,2vh,22px)}
+  .nl-letter p{font-size:clamp(.9rem,2.4vh,1.08rem);line-height:1.5;margin-bottom:clamp(6px,1.5vh,16px)}
+  .nl-letter .nl-sign{margin-top:0;font-size:clamp(.8rem,1.9vh,.95rem)}
+  .newsletter h2{font-size:clamp(1.3rem,3.8vh,2.3rem);margin-bottom:clamp(2px,.7vh,8px)}
+  .newsletter .nl-sub{margin-bottom:clamp(8px,1.8vh,20px)}
+  .newsletter .nl-note{margin:8px auto 0;font-size:.74rem;min-height:1.2em}
+}
+@media(max-width:760px){
+  .nl-letter{margin-bottom:20px;padding-bottom:18px}
+  .nl-letter p{font-size:.95rem;line-height:1.5;margin-bottom:12px}
+  .newsletter .nl-sub{margin-bottom:16px}
+}
+/* ventanas bajas: título a la izquierda y formulario a la derecha */
+@media(min-width:761px) and (max-height:800px){
+  .nl-sign-up{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(28px,5vw,70px)}
+  .nl-head{text-align:left}.newsletter .nl-sub{margin:0}
+  .nl-sign-up .nl-form{margin:0;flex-wrap:nowrap}.nl-form input{padding:11px 20px}
+  .newsletter .nl-note{grid-column:1/-1;margin-top:4px}
+}
 
 footer.site{
   padding:40px clamp(20px,5vw,64px);
@@ -1432,7 +1418,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
     <a href="#saber" data-i18n="navKnow">to explore</a>
     <a href="#ser-astronauta" data-i18n="navBecome">to learn</a>
     <a href="#recorrido" data-i18n="navTour">to travel</a>
-    <a href="#voces" data-i18n="navVoices">to follow</a>
+    <a href="#voces" data-i18n="navVoices">to know</a>
     <a href="#newsletter" data-i18n="navNews">to wonder</a>
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en" title="English">EN</button><span class="lang-sep">|</span><button type="button" data-lang="es" lang="es" title="Español">ES</button><span class="lang-sep">|</span><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button><span class="lang-sep">|</span><button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
@@ -1563,7 +1549,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
       <div class="count" id="peopleCount">··</div>
       <div class="names" id="peopleNames">—</div>
     </div>
-    <div class="iss-foot" id="issFoot" data-i18n="issData">Position: wheretheiss.at · crew: Oct 2026</div>
+    <div class="iss-foot" id="issFoot" data-i18n="issData">Position: wheretheiss.at · crew: Dec 2026</div>
   </div>
 </div>
 
@@ -1664,6 +1650,12 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
           <p data-i18n="c3">Programs, grants and activities for students and young professionals.</p>
           <div class="src">esa.int</div>
         </a>
+        <a class="res-item" href="https://learn.esa.int/explore/space-everyone" target="_blank" rel="noopener">
+          <div class="kind" data-i18n="kRes">◆ Resources</div>
+          <h5>ESA · Space for Everyone</h5>
+          <p data-i18n="c7">The section of ESA’s learning platform for anyone curious about space.</p>
+          <div class="src">learn.esa.int</div>
+        </a>
         <a class="res-item" href="https://www.nasa.gov/learning-resources/" target="_blank" rel="noopener">
           <div class="kind" data-i18n="kRes">◆ Resources</div>
           <h5>NASA Learning Resources</h5>
@@ -1717,23 +1709,22 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
   </div>
 </section>
 
-<!-- ============ VOCES · X FEED ============ -->
+<!-- ============ TO KNOW · NOTICIAS DE MISIONES TRIPULADAS ============ -->
 <section id="voces" class="page-section">
   <div class="wrap">
     <div class="section-head">
-      <h2 data-i18n="voicesTitle">Voices broadcasting from space</h2>
-      <p data-i18n="voicesLede">Astronauts sharing their daily life in real time. Tap a card to see their latest post on X.</p>
+      <h2 data-i18n="voicesTitle">News from crewed missions</h2>
+      <p data-i18n="voicesLede">Who is flying, what is happening in orbit and where humans are going next.</p>
     </div>
-    <div class="split">
-      <div class="x-feed" id="xFeed"></div>
-      <div class="news-feed">
-        <div class="section-head" style="margin-bottom:18px">
-          <h3 style="font-size:1.3rem" id="noticias" data-i18n="missionsTitle">Missions &amp; news</h3>
-        </div>
-        <div id="newsFeed"></div>
-        <p class="news-disclaimer" data-i18n="newsDisc">Reference headlines linking to the official source. For an auto-updating feed, an RSS reader for NASA, ESA and private agencies is connected on the server.</p>
-      </div>
+    <div class="know" id="know">
+      <div id="newsFeed"></div>
+      <aside class="live" id="liveNews" hidden>
+        <h3 data-i18n="liveTitle">Latest headlines</h3>
+        <div id="liveList"></div>
+        <p class="live-note" data-i18n="liveNote">Updates automatically · Spaceflight News API</p>
+      </aside>
     </div>
+    <p class="news-disclaimer" data-i18n="newsDisc">Selection reviewed on 25 December 2026. Each story opens its original source.</p>
   </div>
 </section>
 
@@ -1766,7 +1757,7 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
   </div>
 </section>
 
-<!-- ============ TO KNOW · BASE DE CONOCIMIENTO ============ -->
+<!-- ============ TO EXPLORE · BASE DE CONOCIMIENTO ============ -->
 <section id="saber" class="page-section">
   <div class="wrap"><div id="kbRoot"></div></div>
 </section>
@@ -1787,17 +1778,19 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
       <p class="nl-letter-cta" data-i18n-html="nlW9">The sky is no longer the limit. I need space.<br><strong>Do you?</strong></p>
       <span class="nl-sign">— Violeta Sarabia</span>
     </div>
+    <div class="nl-sign-up">
+    <div class="nl-head">
     <h2 data-i18n="nlTitle">Logbook</h2>
     <span class="eyebrow nl-sub" data-i18n="nlEyebrow">One letter a month</span>
+    </div>
     <form class="nl-form" id="nlForm">
       <input type="email" id="nlEmail" name="email" placeholder="you@email.com" required autocomplete="email" aria-label="Email">
       <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit" data-i18n="nlBtn">Subscribe</button>
     </form>
     <p class="nl-note" id="nlNote" aria-live="polite"></p>
+    </div>
   </div>
-
-  <img class="nl-helmet" alt="Astronaut helmet reflecting Earth" src="images/helmet.png">
 </section>
 
 
@@ -1819,7 +1812,7 @@ const I18N = {
     litPapers:"Recent papers",
     litBooks:"Reference books",
     litNote:"Open-access links where available. Titles and journals are real references; some may require institutional access.",
-    navBody:"to think",navBecome:"to learn",navVoices:"to follow",navTour:"to travel",navMissions:"Missions",navNews:"to wonder",navKnow:"to explore",
+    navBody:"to think",navBecome:"to learn",navVoices:"to know",navTour:"to travel",navMissions:"Missions",navNews:"to wonder",navKnow:"to explore",
     heroEyebrow:"Psychology & physiology of space",
     heroTitle:'What happens to a <em>human</em> body when it leaves Earth?',
     heroLede:"In microgravity, the body completely reorganises itself within hours.",
@@ -1846,11 +1839,10 @@ const I18N = {
     txtMid:"You have a solid base. With training in stress management and tolerance of routine, your profile could move closer to a selectable candidate.",
     txtLow:"Today your profile prioritises other things, and that's fine. Resilience and tolerance of uncertainty can be trained: many astronauts weren't born ready — they prepared for years.",
     esaH:"European Space Agency",
-    voicesEyebrow:"From orbit",voicesTitle:"Voices broadcasting from space",
-    voicesLede:"Astronauts sharing their daily life in real time. Tap a card to see their latest post on X.",
-    missionsTitle:"Missions & news",
-    newsDisc:"Reference headlines linking to the official source. For an auto-updating feed, an RSS reader for NASA, ESA and private agencies is connected on the server.",
-    xCta:"See latest post on X →",
+    voicesTitle:"News from crewed missions",
+    voicesLede:"Who is flying, what is happening in orbit and where humans are going next.",
+    liveTitle:"Latest headlines",liveNote:"Updates automatically · Spaceflight News API",
+    newsDisc:"Selection reviewed on 25 December 2026. Each story opens its original source.",
     tourEyebrow:"Immersive tour",tourTitle:"Walk through the Station",
     tourLede:"Explore the interior module by module in Street View, without leaving this page. Drag to look around and use the arrows to move.",
     nlLetterEyebrow:"Before you subscribe",nlLetterTitle:"For now, we are a one-planet species",nlEyebrow:"One letter a month",nlTitle:"Logbook",
@@ -1873,7 +1865,7 @@ const I18N = {
     nlLede:"Once a month you get a letter about what space exploration teaches us about ourselves. No noise, no filler. Only when there's something worth thinking about.",
     nlBtn:"Subscribe",nlNote:"No spam. One letter a month. Unsubscribe whenever you want — just reply to any letter.",nlSending:"Sending…",nlErr:"Something went wrong. Please try again in a moment.",nlSoon:"Subscriptions open very soon — thanks for your patience!",
     nlThanks:(e)=>"Thanks! We'll write to "+e+" once a month.",
-    issOffline:"Position: estimated (no connection) · crew: Oct 2026",issData:"Position: wheretheiss.at · crew: Oct 2026",
+    issOffline:"Position: estimated (no connection) · crew: Dec 2026",issData:"Position: wheretheiss.at · crew: Dec 2026",
     kFree:"◆ Free course",
     kFree2:"◆ Free course",
     kFree3:"◆ Free course",
@@ -1890,6 +1882,7 @@ const I18N = {
     c4:"Educational material, challenges and open activities for all ages.",
     c5:"Short courses on astronautics, planets and life beyond Earth.",
     c6:"Scientific talks and outreach on ongoing missions.",
+    c7:"The section of ESA’s learning platform for anyone curious about space.",
     v1:"Official videos of European astronauts and life aboard the ISS.",
     v2:"Live launches, spacewalks and mission documentaries.",
     v3:"The communicator-astronaut: everyday life in microgravity.",
@@ -1925,7 +1918,7 @@ const I18N = {
     litPapers:"Papers recientes",
     litBooks:"Libros de referencia",
     litNote:"Enlaces de acceso abierto cuando es posible. Los títulos y revistas son referencias reales; algunos pueden requerir acceso institucional.",
-    navBody:"para pensar",navBecome:"para ser",navVoices:"para escuchar",navTour:"para viajar",navMissions:"Misiones",navNews:"para soñar",navKnow:"para explorar",
+    navBody:"para pensar",navBecome:"para ser",navVoices:"para saber",navTour:"para viajar",navMissions:"Misiones",navNews:"para soñar",navKnow:"para explorar",
     heroEyebrow:"Psicología y fisiología del espacio",
     heroTitle:'¿Qué le pasa a un cuerpo <em>humano</em> cuando deja la Tierra?',
     heroLede:"Sin gravedad que lo ancle, el organismo se reorganiza por completo en cuestión de horas. Arrastra al astronauta y descubre dónde.",
@@ -1952,11 +1945,10 @@ const I18N = {
     txtMid:"Tienes una base sólida. Con entrenamiento en gestión del estrés y tolerancia a la rutina, tu perfil podría acercarse al de un candidato seleccionable.",
     txtLow:"Hoy tu perfil prioriza otras cosas, y está bien. La resiliencia y la tolerancia a la incertidumbre se entrenan: muchos astronautas no nacieron listos, se prepararon durante años.",
     esaH:"Agencia Espacial Europea",
-    voicesEyebrow:"Desde la órbita",voicesTitle:"Voces que transmiten desde el espacio",
-    voicesLede:"Astronautas que comparten su día a día en tiempo real. Toca cada tarjeta para ver su último mensaje en X.",
-    missionsTitle:"Misiones y novedades",
-    newsDisc:"Titulares de referencia con enlace a la fuente oficial. Para un feed actualizado automáticamente se conecta un lector RSS de NASA, ESA y agencias privadas en el servidor.",
-    xCta:"Ver último mensaje en X →",
+    voicesTitle:"Noticias de misiones tripuladas",
+    voicesLede:"Quién está volando, qué ocurre en órbita y adónde iremos después.",
+    liveTitle:"Últimos titulares",liveNote:"Se actualiza solo, en inglés · Spaceflight News API",
+    newsDisc:"Selección revisada el 25 de diciembre de 2026. Cada noticia abre su fuente original (en inglés).",
     tourEyebrow:"Recorrido inmersivo",tourTitle:"Camina por dentro de la Estación",
     tourLede:"Explora el interior módulo a módulo en Street View, sin salir de aquí. Arrastra para mirar alrededor y usa las flechas para avanzar.",
     nlLetterEyebrow:"Antes de suscribirte",nlLetterTitle:"Por ahora, somos una especie de un solo planeta",nlEyebrow:"Una carta al mes",nlTitle:"Cuaderno de bitácora",
@@ -1979,7 +1971,7 @@ const I18N = {
     nlLede:"Una vez al mes recibes una carta sobre lo que la exploración espacial nos enseña sobre nosotros mismos. Sin ruido, sin relleno. Solo cuando hay algo que merece la pena pensar.",
     nlBtn:"Suscribirme",nlNote:"Sin spam. Una carta al mes. Puedes darte de baja cuando quieras respondiendo a cualquier carta.",nlSending:"Enviando…",nlErr:"Algo ha fallado. Inténtalo de nuevo en un momento.",nlSoon:"Las suscripciones se abren muy pronto. ¡Gracias por la paciencia!",
     nlThanks:(e)=>"¡Gracias! Te escribiremos a "+e+" una vez al mes.",
-    issOffline:"Posición: estimada (sin conexión) · tripulación: oct 2026",issData:"Posición: wheretheiss.at · tripulación: oct 2026",
+    issOffline:"Posición: estimada (sin conexión) · tripulación: dic 2026",issData:"Posición: wheretheiss.at · tripulación: dic 2026",
     kFree:"◆ Curso gratuito",
     kFree2:"◆ Curso gratuito",
     kFree3:"◆ Curso gratuito",
@@ -1996,6 +1988,7 @@ const I18N = {
     c4:"Material educativo, retos y actividades abiertas para todas las edades.",
     c5:"Cursos cortos sobre astronáutica, planetas y vida fuera de la Tierra.",
     c6:"Conferencias científicas y divulgación de misiones en curso.",
+    c7:"El espacio de la plataforma de aprendizaje de la ESA para cualquier persona curiosa.",
     v1:"Vídeos oficiales de astronautas europeos y vida a bordo de la ISS.",
     v2:"Lanzamientos en directo, paseos espaciales y documentales de misiones.",
     v3:"El astronauta divulgador por excelencia: vida cotidiana en microgravedad.",
@@ -2031,7 +2024,7 @@ const I18N = {
     litPapers:"Aktuelle Studien",
     litBooks:"Standardwerke",
     litNote:"Frei zugängliche Links, wo verfügbar. Titel und Zeitschriften sind echte Quellen; manche erfordern einen institutionellen Zugang.",
-    navBody:"zum Denken",navBecome:"zum Werden",navVoices:"zum Zuhören",navTour:"zum Reisen",navMissions:"Missionen",navNews:"zum Träumen",navKnow:"zum Entdecken",
+    navBody:"zum Denken",navBecome:"zum Werden",navVoices:"zum Wissen",navTour:"zum Reisen",navMissions:"Missionen",navNews:"zum Träumen",navKnow:"zum Entdecken",
     heroEyebrow:"Psychologie & Physiologie des Weltraums",
     heroTitle:'Was passiert mit einem <em>menschlichen</em> Körper, wenn er die Erde verlässt?',
     heroLede:"In Mikrogravitation organisiert sich der Körper innerhalb weniger Stunden völlig neu.",
@@ -2058,11 +2051,10 @@ const I18N = {
     txtMid:"Du hast eine solide Basis. Mit Training in Stressbewältigung und Toleranz für Routine könnte dein Profil einem auswählbaren Kandidaten näherkommen.",
     txtLow:"Im Moment setzt dein Profil andere Prioritäten – und das ist in Ordnung. Resilienz und Toleranz gegenüber Ungewissheit lassen sich trainieren: Viele Astronauten waren nicht von Geburt an bereit, sie haben sich jahrelang vorbereitet.",
     esaH:"Europäische Weltraumorganisation",
-    voicesEyebrow:"Aus dem Orbit",voicesTitle:"Stimmen, die aus dem All senden",
-    voicesLede:"Astronauten, die ihren Alltag in Echtzeit teilen. Tippe auf eine Karte, um ihren neuesten Beitrag auf X zu sehen.",
-    missionsTitle:"Missionen & News",
-    newsDisc:"Referenzschlagzeilen mit Link zur offiziellen Quelle. Für einen automatisch aktualisierten Feed ist auf dem Server ein RSS-Reader für NASA, ESA und private Agenturen angebunden.",
-    xCta:"Neuesten Beitrag auf X ansehen →",
+    voicesTitle:"Neues von bemannten Missionen",
+    voicesLede:"Wer gerade fliegt, was im Orbit passiert und wohin es als Nächstes geht.",
+    liveTitle:"Neueste Schlagzeilen",liveNote:"Automatisch aktualisiert, auf Englisch · Spaceflight News API",
+    newsDisc:"Auswahl geprüft am 25. Dezember 2026. Jede Meldung öffnet die Originalquelle (auf Englisch).",
     tourEyebrow:"Immersive Tour",tourTitle:"Ein Rundgang durch die Station",
     tourLede:"Erkunde das Innere Modul für Modul in Street View, ohne diese Seite zu verlassen. Ziehen zum Umsehen, Pfeile zum Weitergehen.",
     nlEyebrow:"Ein Brief im Monat",nlTitle:"Logbuch",
@@ -2078,7 +2070,7 @@ const I18N = {
     nlW9:"Der Himmel ist nicht mehr die Grenze. Ich brauche Raum.<br><strong>Und du?</strong>",
     nlBtn:"Abonnieren",nlSending:"Wird gesendet…",nlErr:"Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal.",nlSoon:"Die Anmeldung öffnet sehr bald – danke für deine Geduld!",
     nlThanks:(e)=>"Danke! Wir schreiben dir einmal im Monat an "+e+".",
-    issOffline:"Position: geschätzt (keine Verbindung) · Crew: Okt. 2026",issData:"Position: wheretheiss.at · Crew: Okt. 2026",
+    issOffline:"Position: geschätzt (keine Verbindung) · Crew: Dez. 2026",issData:"Position: wheretheiss.at · Crew: Dez. 2026",
     kFree:"◆ Kostenloser Kurs",
     kFree2:"◆ Kostenloser Kurs",
     kFree3:"◆ Kostenloser Kurs",
@@ -2095,6 +2087,7 @@ const I18N = {
     c4:"Lehrmaterial, Wettbewerbe und offene Aktivitäten für alle Altersgruppen.",
     c5:"Kurzkurse zu Astronautik, Planeten und Leben jenseits der Erde.",
     c6:"Wissenschaftliche Vorträge und Vermittlung zu laufenden Missionen.",
+    c7:"Der Bereich der ESA-Lernplattform für alle, die neugierig auf den Weltraum sind.",
     v1:"Offizielle Videos europäischer Astronauten und des Lebens an Bord der ISS.",
     v2:"Starts live, Außeneinsätze und Missionsdokumentationen.",
     v3:"Der Astronaut als Vermittler: Alltag in Mikrogravitation.",
@@ -2130,7 +2123,7 @@ const I18N = {
     litPapers:"Articles récents",
     litBooks:"Ouvrages de référence",
     litNote:"Liens en libre accès lorsque c’est possible. Les titres et revues sont des références réelles ; certaines peuvent nécessiter un accès institutionnel.",
-    navBody:"pour penser",navBecome:"pour devenir",navVoices:"pour écouter",navTour:"pour voyager",navMissions:"Missions",navNews:"pour rêver",navKnow:"pour explorer",
+    navBody:"pour penser",navBecome:"pour devenir",navVoices:"pour savoir",navTour:"pour voyager",navMissions:"Missions",navNews:"pour rêver",navKnow:"pour explorer",
     heroEyebrow:"Psychologie et physiologie de l’espace",
     heroTitle:'Qu’arrive-t-il à un corps <em>humain</em> quand il quitte la Terre\u00a0?',
     heroLede:"En microgravité, le corps se réorganise entièrement en quelques heures.",
@@ -2157,11 +2150,10 @@ const I18N = {
     txtMid:"Vous avez une base solide. Avec un entraînement à la gestion du stress et à la tolérance de la routine, votre profil pourrait se rapprocher d’un candidat sélectionnable.",
     txtLow:"Aujourd’hui, votre profil privilégie d’autres choses, et c’est très bien. La résilience et la tolérance à l’incertitude s’entraînent : beaucoup d’astronautes ne sont pas nés prêts, ils se sont préparés pendant des années.",
     esaH:"Agence spatiale européenne",
-    voicesEyebrow:"Depuis l’orbite",voicesTitle:"Des voix qui émettent depuis l’espace",
-    voicesLede:"Des astronautes qui partagent leur quotidien en temps réel. Touchez une carte pour voir leur dernière publication sur X.",
-    missionsTitle:"Missions et actualités",
-    newsDisc:"Titres de référence avec lien vers la source officielle. Pour un flux mis à jour automatiquement, un lecteur RSS de la NASA, de l’ESA et des agences privées est branché sur le serveur.",
-    xCta:"Voir la dernière publication sur X →",
+    voicesTitle:"L’actualité des vols habités",
+    voicesLede:"Qui vole en ce moment, ce qui se passe en orbite et quelle sera la prochaine étape.",
+    liveTitle:"Derniers titres",liveNote:"Mise à jour automatique, en anglais · Spaceflight News API",
+    newsDisc:"Sélection vérifiée le 25 décembre 2026. Chaque article ouvre sa source d’origine (en anglais).",
     tourEyebrow:"Visite immersive",tourTitle:"Parcourez la Station",
     tourLede:"Explorez l’intérieur module par module dans Street View, sans quitter cette page. Faites glisser pour regarder autour de vous et utilisez les flèches pour avancer.",
     nlEyebrow:"Une lettre par mois",nlTitle:"Carnet de bord",
@@ -2177,7 +2169,7 @@ const I18N = {
     nlW9:"Le ciel n’est plus la limite. J’ai besoin d’espace.<br><strong>Et vous ?</strong>",
     nlBtn:"S’abonner",nlSending:"Envoi…",nlErr:"Une erreur s’est produite. Réessayez dans un instant.",nlSoon:"Les inscriptions ouvrent très bientôt — merci de votre patience !",
     nlThanks:(e)=>"Merci ! Nous vous écrirons à "+e+" une fois par mois.",
-    issOffline:"Position : estimée (pas de connexion) · équipage : oct. 2026",issData:"Position : wheretheiss.at · équipage : oct. 2026",
+    issOffline:"Position : estimée (pas de connexion) · équipage : déc. 2026",issData:"Position : wheretheiss.at · équipage : déc. 2026",
     kFree:"◆ Cours gratuit",
     kFree2:"◆ Cours gratuit",
     kFree3:"◆ Cours gratuit",
@@ -2194,6 +2186,7 @@ const I18N = {
     c4:"Matériel pédagogique, défis et activités ouvertes à tous les âges.",
     c5:"Cours courts sur l’astronautique, les planètes et la vie au-delà de la Terre.",
     c6:"Conférences scientifiques et médiation sur les missions en cours.",
+    c7:"L’espace de la plateforme d’apprentissage de l’ESA ouvert à tous les curieux.",
     v1:"Vidéos officielles des astronautes européens et de la vie à bord de l’ISS.",
     v2:"Lancements en direct, sorties dans l’espace et documentaires de missions.",
     v3:"L’astronaute-communicant : le quotidien en microgravité.",
@@ -2307,27 +2300,29 @@ applyLang();
   }
   function brightness(s,phase){ return 1; }
 
-  // ---- Estrella fugaz cada 6 s, posicion aleatoria, estela corta ----
+  // ---- Estrella fugaz cada 9 s: recorrido corto, dirección y estela al azar ----
   let shoot=null;
   function launchShoot(){
-    const angle=(Math.random()*0.5+0.15)*Math.PI;
-    const sx=Math.random()*w*0.8+w*0.1;
-    const sy=Math.random()*h*0.4;
-    shoot={x:sx,y:sy,vx:Math.cos(angle)*6*dpr,vy:Math.sin(angle)*6*dpr,life:0,max:2000,
+    const ang=Math.random()*Math.PI*2;                       // cualquier dirección
+    const dist=(110+Math.random()*150)*dpr;                  // recorrido corto
+    const dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist;
+    // el punto medio del recorrido cae dentro de la pantalla, así nunca se pierde por un borde
+    const mx=w*(0.1+Math.random()*0.8), my=h*(0.12+Math.random()*0.76);
+    shoot={x0:mx-dx/2,y0:my-dy/2,dx,dy,ang,life:0,max:650+Math.random()*450,
+           len:(18+Math.pow(Math.random(),1.4)*130)*dpr,     // estela: de muy corta a larga
            r:(Math.random()*Math.random()*1+1)*dpr/1.4};
   }
-  setInterval(launchShoot,7000);
+  setInterval(launchShoot,9000);
   setTimeout(launchShoot,1500);
   function drawShoot(dt){
     if(!shoot)return;
     shoot.life+=dt;
     if(shoot.life>shoot.max){shoot=null;return;}
-    shoot.x+=shoot.vx; shoot.y+=shoot.vy;
     const p=shoot.life/shoot.max;
-    const fade=p<0.55?1:(1-(p-0.55)/0.45);
-    const len=50*dpr;
-    const ang=Math.atan2(shoot.vy,shoot.vx);
-    const tx=shoot.x-Math.cos(ang)*len, ty=shoot.y-Math.sin(ang)*len;
+    shoot.x=shoot.x0+shoot.dx*p; shoot.y=shoot.y0+shoot.dy*p;
+    const fade=Math.min(1,p/0.15)*(p<0.55?1:(1-(p-0.55)/0.45));
+    const len=shoot.len*Math.min(1,p/0.35);                  // la estela crece al arrancar
+    const tx=shoot.x-Math.cos(shoot.ang)*len, ty=shoot.y-Math.sin(shoot.ang)*len;
     const grad=ctx.createLinearGradient(shoot.x,shoot.y,tx,ty);
     grad.addColorStop(0,'rgba(255,255,255,'+(0.9*fade).toFixed(3)+')');
     grad.addColorStop(1,'rgba(255,255,255,0)');
@@ -3127,17 +3122,34 @@ const ASTRO_BIO={
     }
   }
 
-  function updatePeople(){
-    // Datos fijos (31 oct 2026). Para actualizarlos tras un relevo de
-    // tripulación, edita las dos listas de abajo; el total se calcula solo.
-    // ISS · Expedición 75: Soyuz MS-29 (3) + SpaceX Crew-13 (4)
-    // Tiangong: Shenzhou 23 (3). Próximo relevo chino: Shenzhou 24 (nov 2026).
-    const STATIONS=[
-      {name:"ISS", people:["Pyotr Dubrov","Anna Kikina","Anil Menon","Jessica Watkins","Luke Delaney","Joshua Kutryk","Sergey Teteryatnikov"]},
-      {name:"Tiangong", people:["Zhu Yangzhu","Zhang Zhiyuan","Lai Ka-ying"]}
-    ];
-    $('peopleCount').textContent=STATIONS.reduce((n,s)=>n+s.people.length,0);
-    $('peopleNames').innerHTML=STATIONS.map(s=>'<span class="st">'+s.name+' · '+s.people.length+'</span> '+s.people.join(' · ')).join('<br>');
+  // Tripulación en órbita. Esta lista fija (25 dic 2026) se ve al instante y sirve
+  // de reserva; después se refresca sola con el listado público de corquaid.github.io.
+  // ISS · Expedición 75: Soyuz MS-29 (3) + SpaceX Crew-13 (4)
+  // Tiangong: Shenzhou 24 (Tang, Wu) + Zhu Yangzhu (estancia larga, llegó en la Shenzhou 23)
+  const STATIONS=[
+    {name:"ISS", people:["Pyotr Dubrov","Anna Kikina","Anil Menon","Jessica Watkins","Luke Delaney","Joshua Kutryk","Sergey Teteryatnikov"]},
+    {name:"Tiangong", people:["Tang Hongbo","Wu Yi","Zhu Yangzhu"]}
+  ];
+  function paintPeople(st){
+    $('peopleCount').textContent=st.reduce((n,x)=>n+x.people.length,0);
+    const box=$('peopleNames'); box.textContent='';
+    st.forEach((x,i)=>{
+      if(i) box.appendChild(document.createElement('br'));
+      const b=document.createElement('span'); b.className='st'; b.textContent=x.name+' · '+x.people.length;
+      box.append(b,' '+x.people.join(' · '));
+    });
+  }
+  async function updatePeople(){
+    paintPeople(STATIONS);
+    try{
+      const r=await fetch('https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json');
+      if(!r.ok) return;
+      const l=((await r.json()).people||[]).filter(p=>p&&typeof p.name==='string'&&p.name);
+      const iss=l.filter(p=>p.iss===true).map(p=>p.name);
+      const css=l.filter(p=>p.iss===false&&/shenzhou/i.test(p.spacecraft||'')).map(p=>p.name);
+      if(iss.length<2||css.length<2||l.length>30) return;      // dato raro: se queda la lista fija
+      paintPeople([{name:'ISS',people:iss},{name:'Tiangong',people:css}]);
+    }catch(e){}
   }
 
   globeImg.addEventListener('load',placeISS);
@@ -3677,64 +3689,83 @@ const ASTRO_BIO={
 })();
 
 /* =====================================================================
-   6. FEED DE X (enlaces reales — embed en vivo requiere API de pago)
-   ===================================================================== */
-(function(){
-  const accounts=[
-    {name:"Jessica Watkins",handle:"Astro_Jessica",av:"https://upload.wikimedia.org/wikipedia/commons/3/3e/Jessica_Watkins_official_portrait.jpg",
-     teaser:{en:"NASA geologist and ISS crew member. Shares science and views of Earth from the cupola.",es:"Geóloga de la NASA y tripulante de la ISS. Comparte ciencia y vistas de la Tierra desde la cúpula.",de:"NASA-Geologin und ISS-Besatzungsmitglied. Teilt Wissenschaft und Blicke auf die Erde aus der Cupola.",fr:"Géologue de la NASA et membre d’équipage de l’ISS. Partage de la science et des vues de la Terre depuis la Cupola."}},
-    {name:"Sophie Adenot",handle:"Soph_astro",av:"https://upload.wikimedia.org/wikipedia/commons/5/53/Sophie_Adenot_2022.jpg",
-     teaser:{en:"ESA astronaut and engineer. Documents her training ahead of future missions.",es:"Astronauta de la ESA e ingeniera. Documenta su entrenamiento de cara a futuras misiones.",de:"ESA-Astronautin und Ingenieurin. Dokumentiert ihr Training für künftige Missionen.",fr:"Astronaute et ingénieure de l’ESA. Documente son entraînement avant de futures missions."}},
-    {name:"International Space Station",handle:"Space_Station",av:"https://upload.wikimedia.org/wikipedia/commons/d/d0/International_Space_Station_after_undocking_of_STS-132.jpg",
-     teaser:{en:"Official ISS account: experiments, spacewalks and daily operations in orbit.",es:"Cuenta oficial de la ISS: experimentos, paseos espaciales y operaciones diarias en órbita.",de:"Offizieller ISS-Account: Experimente, Außeneinsätze und Alltag im Orbit.",fr:"Compte officiel de l’ISS : expériences, sorties extravéhiculaires et opérations quotidiennes en orbite."}}
-  ];
-  const feed=document.getElementById('xFeed');
-  function render(){
-    feed.innerHTML='';
-    accounts.forEach(a=>{
-      const card=document.createElement('a');
-      card.className='x-card';
-      card.href='https://x.com/'+a.handle;card.target='_blank';card.rel='noopener';
-      card.innerHTML=
-        '<div class="x-head">'+
-          '<img class="x-avatar" alt="'+a.name+'" src="'+a.av+'" onerror="this.style.display=\'none\'">'+
-          '<div class="x-id"><div class="x-name">'+a.name+'</div><div class="x-handle">@'+a.handle+'</div></div>'+
-          '<div class="x-logo">𝕏</div>'+
-        '</div>'+
-        '<div class="x-text">'+(a.teaser[LANG]||a.teaser.en)+'</div>'+
-        '<div class="x-cta">'+t('xCta')+'</div>';
-      feed.appendChild(card);
-    });
-  }
-  document.addEventListener('langchange',render);
-  render();
-})();
-
-/* =====================================================================
-   7. NOTICIAS (titulares de referencia con enlace a fuente oficial)
+   6. TO KNOW · NOTICIAS DE MISIONES TRIPULADAS
+   a) news: selección traducida. Para renovarla, edita esta lista (la más
+      reciente primero) y la fecha de revisión en "newsDisc" (4 idiomas).
+      d = fecha (AAAA-MM-DD o AAAA-MM), u = enlace a la fuente.
+   b) Titulares automáticos (en inglés) desde Spaceflight News API,
+      filtrados para dejar solo vuelos tripulados. Si no responde, esa
+      columna no aparece y la selección ocupa todo el ancho.
    ===================================================================== */
 (function(){
   const news=[
-    {src:"NASA",t:{en:"Artemis II: the crew that will orbit the Moon again",es:"Artemis II: la tripulación que volverá a orbitar la Luna",de:"Artemis II: die Crew, die erneut den Mond umkreisen wird",fr:"Artemis II : l’équipage qui retournera autour de la Lune"},d:{en:"Four astronauts prepare for the first crewed flight of the Artemis program.",es:"Cuatro astronautas se preparan para el primer vuelo tripulado del programa Artemis.",de:"Vier Astronauten bereiten sich auf den ersten bemannten Flug des Artemis-Programms vor.",fr:"Quatre astronautes se préparent au premier vol habité du programme Artemis."},u:"https://www.nasa.gov/artemis-ii/"},
-    {src:"ESA",t:{en:"New class of European astronauts in training",es:"Nueva promoción de astronautas europeos en entrenamiento",de:"Neuer Jahrgang europäischer Astronauten im Training",fr:"Nouvelle promotion d’astronautes européens à l’entraînement"},d:{en:"ESA advances the training of its latest class of career and reserve astronauts.",es:"La ESA avanza en la formación de su última clase de astronautas de carrera y reserva.",de:"Die ESA treibt das Training ihres jüngsten Jahrgangs von Berufs- und Reserveastronauten voran.",fr:"L’ESA fait progresser l’entraînement de sa dernière promotion d’astronautes de carrière et de réserve."},u:"https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration"},
-    {src:"SpaceX",t:{en:"Crew Dragon: upcoming crew rotations to the ISS",es:"Crew Dragon: próximas rotaciones de tripulación a la ISS",de:"Crew Dragon: kommende Crew-Wechsel zur ISS",fr:"Crew Dragon : prochaines rotations d’équipage vers l’ISS"},d:{en:"Schedule of commercial missions carrying astronauts to the station.",es:"Calendario de misiones comerciales de transporte de astronautas a la estación.",de:"Zeitplan der kommerziellen Missionen, die Astronauten zur Station bringen.",fr:"Calendrier des missions commerciales qui emmènent des astronautes vers la station."},u:"https://www.spacex.com/launches/"},
-    {src:"Axiom",t:{en:"Private missions with international astronauts",es:"Misiones privadas con astronautas internacionales",de:"Private Missionen mit internationalen Astronauten",fr:"Missions privées avec des astronautes internationaux"},d:{en:"Axiom Space coordinates flights of astronauts from several countries to the ISS.",es:"Axiom Space coordina vuelos de astronautas de distintos países a la ISS.",de:"Axiom Space organisiert Flüge von Astronauten aus mehreren Ländern zur ISS.",fr:"Axiom Space coordonne des vols d’astronautes de plusieurs pays vers l’ISS."},u:"https://www.axiomspace.com/missions"},
-    {src:"Blue Origin",t:{en:"New Shepard suborbital flights",es:"Vuelos suborbitales New Shepard",de:"Suborbitale Flüge mit New Shepard",fr:"Vols suborbitaux New Shepard"},d:{en:"Diverse crews experience minutes of weightlessness on suborbital flights.",es:"Tripulaciones diversas experimentan minutos de ingravidez en vuelos suborbitales.",de:"Vielfältige Crews erleben bei suborbitalen Flügen einige Minuten Schwerelosigkeit.",fr:"Des équipages variés vivent quelques minutes d’apesanteur lors de vols suborbitaux."},u:"https://www.blueorigin.com/new-shepard"}
+    {src:"NASA",d:"2026-12-24",u:"https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+     t:{en:"Christmas Eve spacewalk to repair the Station’s cooling",es:"Paseo espacial en Nochebuena para reparar la refrigeración de la ISS",de:"Außeneinsatz an Heiligabend: Reparatur der ISS-Kühlung",fr:"Une sortie le 24 décembre pour réparer le refroidissement de l’ISS"},
+     p:{en:"Anil Menon and Joshua Kutryk began replacing a coolant pump that shut down on 21 December. At least one more spacewalk is planned.",es:"Anil Menon y Joshua Kutryk empezaron a sustituir una bomba de refrigerante que se paró el 21 de diciembre. Está previsto al menos otro paseo.",de:"Anil Menon und Joshua Kutryk begannen, eine am 21. Dezember ausgefallene Kühlmittelpumpe zu ersetzen. Mindestens ein weiterer Einsatz ist geplant.",fr:"Anil Menon et Joshua Kutryk ont commencé à remplacer une pompe arrêtée le 21 décembre. Au moins une autre sortie est prévue."}},
+    {src:"NASA",d:"2026-12-22",u:"https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+     t:{en:"Artemis III: the rocket heads to the pad for a fuelling test",es:"Artemis III: el cohete va a la plataforma para un ensayo de carga",de:"Artemis III: Die Rakete rollt zum Betankungstest an die Rampe",fr:"Artemis III : la fusée rejoint le pas de tir pour un essai"},
+     p:{en:"Bresnik, Parmitano, Rubio and Douglas will fly in 2027 to rehearse docking with lunar landers in Earth orbit.",es:"Bresnik, Parmitano, Rubio y Douglas volarán en 2027 para ensayar en órbita terrestre el acoplamiento con módulos lunares.",de:"Bresnik, Parmitano, Rubio und Douglas sollen 2027 in der Erdumlaufbahn das Andocken an Mondlander erproben.",fr:"Bresnik, Parmitano, Rubio et Douglas voleront en 2027 pour tester en orbite terrestre l’amarrage à des atterrisseurs lunaires."}},
+    {src:"ESA",d:"2026-12-15",u:"https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/",
+     t:{en:"Europe decides to launch its own astronauts",es:"Europa decide lanzar a sus propios astronautas",de:"Europa will eigene Astronauten starten",fr:"L’Europe décide de lancer ses propres astronautes"},
+     p:{en:"ESA’s member states agreed to develop an independent crewed capability, with a goal of around ten years.",es:"Los Estados miembros de la ESA acuerdan desarrollar una capacidad tripulada propia, con un horizonte de unos diez años.",de:"Die ESA-Mitgliedstaaten wollen eine eigene bemannte Raumfahrt entwickeln, mit einem Horizont von rund zehn Jahren.",fr:"Les États membres de l’ESA veulent développer leur propre capacité de vol habité, à un horizon d’environ dix ans."}},
+    {src:"Tiangong",d:"2026-11",u:"https://www.china-in-space.com/p/shenzhou-24-taikonauts-begin-science",
+     t:{en:"Shenzhou 24 brings the first Pakistani to orbit",es:"La Shenzhou 24 lleva a órbita al primer pakistaní",de:"Shenzhou 24 bringt den ersten Pakistaner in den Orbit",fr:"Shenzhou 24 emmène le premier Pakistanais en orbite"},
+     p:{en:"Muhammad Zeeshan Ali spent about a week on Tiangong. Zhu Yangzhu stays on for a mission of about a year.",es:"Muhammad Zeeshan Ali pasó cerca de una semana en la Tiangong. Zhu Yangzhu se queda para completar una misión de alrededor de un año.",de:"Muhammad Zeeshan Ali verbrachte etwa eine Woche auf der Tiangong. Zhu Yangzhu bleibt für eine rund einjährige Mission.",fr:"Muhammad Zeeshan Ali a passé environ une semaine à bord de Tiangong. Zhu Yangzhu reste pour une mission d’environ un an."}},
+    {src:"NASA",d:"2026-10-31",u:"https://www.nasa.gov/centers-and-facilities/johnson/chapea-mission-2-crew-reflects-after-378-days-on-simulated-mars/",
+     t:{en:"378 days on a simulated Mars",es:"378 días en un Marte simulado",de:"378 Tage auf einem simulierten Mars",fr:"378 jours sur une planète Mars simulée"},
+     p:{en:"Four volunteers left the CHAPEA habitat after a year of isolation, limited supplies and no live calls home.",es:"Cuatro voluntarios salen del hábitat CHAPEA tras un año de aislamiento, recursos limitados y sin llamadas en directo a casa.",de:"Vier Freiwillige verließen das CHAPEA-Habitat nach einem Jahr Isolation, knappen Vorräten und ohne Live-Gespräche nach Hause.",fr:"Quatre volontaires ont quitté l’habitat CHAPEA après un an d’isolement, de ressources limitées et sans appel en direct."}},
+    {src:"NASA",d:"2026-09-24",u:"https://www.nasa.gov/blogs/spacestation/2026/09/24/nasa-shares-spacex-crew-14-assignments-for-space-station-mission/",
+     t:{en:"Meet Crew-14, the Station’s next crew",es:"Crew-14, la próxima tripulación de la ISS",de:"Crew-14, die nächste Besatzung der ISS",fr:"Crew-14, le prochain équipage de l’ISS"},
+     p:{en:"Kayla Barron, Chris Birch, Makoto Suwa and Arutyun Kiviryan will launch in spring 2027 at the earliest.",es:"Kayla Barron, Chris Birch, Makoto Suwa y Arutyun Kiviryan despegarán, como pronto, en primavera de 2027.",de:"Kayla Barron, Chris Birch, Makoto Suwa und Arutyun Kiviryan starten frühestens im Frühjahr 2027.",fr:"Kayla Barron, Chris Birch, Makoto Suwa et Arutyun Kiviryan décolleront au plus tôt au printemps 2027."}}
   ];
-  const feed=document.getElementById('newsFeed');
+  const LOC={en:'en-GB',es:'es-ES',de:'de-DE',fr:'fr-FR'};
+  const feed=document.getElementById('newsFeed'), know=document.getElementById('know'),
+        live=document.getElementById('liveNews'), list=document.getElementById('liveList');
+  let heads=[];
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n;};
+  function link(cls,u){const a=el('a',cls); a.href=u; a.target='_blank'; a.rel='noopener'; return a;}
+  function day(d){
+    const [y,m,dd]=d.split('-').map(Number);
+    return new Date(y,m-1,dd||1).toLocaleDateString(LOC[LANG]||'en-GB',dd?{day:'numeric',month:'short',year:'numeric'}:{month:'short',year:'numeric'});
+  }
   function render(){
-    feed.innerHTML='';
+    feed.textContent='';
     news.forEach(n=>{
-      const a=document.createElement('a');
-      a.className='news-item';a.href=n.u;a.target='_blank';a.rel='noopener';
-      a.style.textDecoration='none';
-      a.innerHTML='<span class="news-src">'+n.src+'</span>'+
-        '<div class="news-body"><h5>'+(n.t[LANG]||n.t.en)+'</h5><p>'+(n.d[LANG]||n.d.en)+'</p></div>';
+      const a=link('news-item',n.u), m=el('div','news-meta');
+      m.append(el('span','news-src',n.src),el('time',null,day(n.d)));
+      a.append(m,el('h4',null,tr(n.t)),el('p',null,tr(n.p)));
       feed.appendChild(a);
     });
+    list.textContent='';
+    heads.forEach(h=>{
+      const a=link('live-item',h.url), b=el('b',null,h.title); b.lang='en';
+      a.append(b,el('span',null,h.site+' · '+new Date(h.at).toLocaleDateString(LOC[LANG]||'en-GB',{day:'numeric',month:'short'})));
+      list.appendChild(a);
+    });
+    live.hidden=!heads.length;
+    know.classList.toggle('has-live',!!heads.length);
+  }
+  // Solo vuelos tripulados: el título debe hablar de personas, estaciones o naves con tripulación
+  const YES=/\b(astronauts?|cosmonauts?|taikonauts?|crew(s|ed|members?)?|crew-\d+|spacewalk(s|ers?|ing)?|evas?|artemis|orion|shenzhou|tiangong|space station|iss|soyuz ms|gaganyaan|human spaceflight|chapea)\b/i;
+  const NO=/\b(cargo|resupply|uncrewed|cygnus|progress ms)\b/i;
+  async function load(){
+    try{
+      const r=await fetch('https://api.spaceflightnewsapi.net/v4/articles/?limit=100&ordering=-published_at');
+      if(!r.ok) return;
+      const seen=new Set(), out=[];
+      for(const a of (await r.json()).results||[]){
+        const title=String(a.title||'').trim(), url=String(a.url||'');
+        if(!title||!/^https:\/\//.test(url)||isNaN(Date.parse(a.published_at))) continue;
+        if(!YES.test(title)||NO.test(title)||seen.has(title.toLowerCase())) continue;
+        seen.add(title.toLowerCase());
+        out.push({title,url,site:String(a.news_site||''),at:a.published_at});
+        if(out.length===6) break;
+      }
+      if(out.length>=3){ heads=out; render(); }
+    }catch(e){}
   }
   document.addEventListener('langchange',render);
-  render();
+  render(); load(); setInterval(load,30*60*1000);
 })();
 
 /* =====================================================================
