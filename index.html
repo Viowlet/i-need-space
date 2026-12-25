@@ -130,12 +130,12 @@ a:hover{color:var(--sky-soft)}
 body.sectioned{overflow:hidden}
 body.sectioned .page-section{display:none;position:relative}
 body.sectioned .page-section.active{
-  display:block;animation:sectionFade .55s ease both;
+  display:block;animation:sectionFade 1s ease-in-out both;
   height:calc(100vh - 72px);
   overflow-y:auto;overflow-x:hidden;
 }
 body.sectioned #cuerpo.active{overflow:visible}
-@keyframes sectionFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sectionFade{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
 /* primera carga: la sección inicial aparece ya en su sitio, sin animación */
 html.boot body.sectioned .page-section.active{animation:none}
 html.i18n-wait [data-i18n],html.i18n-wait [data-i18n-html]{visibility:hidden}
@@ -169,15 +169,15 @@ nav.site a.current::after{content:"";display:block;height:2px;background:var(--s
 body.sectioned{overflow:hidden}
 body.sectioned .page-section{display:none;position:relative}
 body.sectioned .page-section.active{
-  display:block;animation:sectionFade .55s ease both;
+  display:block;animation:sectionFade 1s ease-in-out both;
   height:calc(100vh - 72px);
   overflow-y:auto;overflow-x:hidden;
 }
 /* el hero mantiene su propia altura aunque esté activo */
 body.sectioned #cuerpo.active{overflow:visible}
 @keyframes sectionFade{
-  from{opacity:0;transform:translateY(14px)}
-  to{opacity:1;transform:none}
+  from{opacity:0;filter:blur(7px)}
+  to{opacity:1;filter:blur(0)}
 }
 nav.site a.current{color:var(--ink)}
 nav.site a.current::after{
@@ -279,9 +279,11 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .hero-copy{position:relative}
 .hero-copy .eyebrow{margin-bottom:18px;display:block}
 .hero-copy h1{
-  font-size:clamp(2.4rem,6vw,4.4rem);
+  font-size:clamp(2.4rem,4.6vw,3.6rem);
   letter-spacing:-.01em;
   margin-bottom:22px;
+  max-width:600px;            /* el titular termina antes del astronauta: el «?» siempre se ve */
+  text-wrap:balance;
 }
 .hero-copy h1 em{font-style:italic;color:var(--sky);font-weight:500;position:relative;z-index:5}
 .hero-copy .lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:54ch;margin-bottom:28px}
@@ -325,24 +327,45 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
   -webkit-user-drag:none;user-select:none;pointer-events:none;
 }
 
-/* Puntos del cuerpo: anclados dentro de #astroBody, siguen al cuerpo */
+/* Destellos sobre el traje (reflejo del sol en una lente): anclados dentro
+   de #astroBody, siguen al cuerpo. ::before = halo y núcleo, ::after = rayos. */
 .body-point{
+  --g:255,255,255; --s:1; --d:0s;
   position:absolute;z-index:5;
-  width:16px;height:16px;border-radius:50%;
-  background:var(--sky);border:2px solid #fff;padding:0;
-  cursor:pointer;transform:translate(-50%,-50%);
-  box-shadow:0 0 0 0 rgba(95,180,255,.6);
-  animation:ping 2.6s infinite;
+  width:34px;height:34px;padding:0;border:0;border-radius:50%;
+  background:none;cursor:pointer;transform:translate(-50%,-50%);
 }
-.body-point:nth-of-type(2){animation-delay:.5s}
-.body-point:nth-of-type(3){animation-delay:1s}
-.body-point:nth-of-type(4){animation-delay:1.5s}
-.body-point:nth-of-type(5){animation-delay:2s}
-@keyframes ping{
-  0%{box-shadow:0 0 0 0 rgba(95,180,255,.55)}
-  70%{box-shadow:0 0 0 12px rgba(95,180,255,0)}
-  100%{box-shadow:0 0 0 0 rgba(95,180,255,0)}
+.body-point::before,.body-point::after{
+  content:"";position:absolute;left:50%;top:50%;pointer-events:none;border-radius:50%;
+  translate:-50% -50%;scale:var(--s);transition:scale .35s ease;
 }
+.body-point::before{
+  width:46px;height:46px;
+  background:radial-gradient(circle,#fff 0 7%,rgba(var(--g),.95) 12%,rgba(var(--g),.42) 24%,rgba(var(--g),.13) 46%,rgba(var(--g),0) 70%);
+  animation:glintCore 4.6s ease-in-out var(--d) infinite;
+}
+.body-point::after{
+  width:96px;height:96px;
+  background:rgb(var(--g));
+  -webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff'/><stop offset='.35' stop-color='%23fff' stop-opacity='.75'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><ellipse cx='100' cy='100' rx='98' ry='2.6'/><ellipse cx='100' cy='100' rx='2.6' ry='74'/><ellipse cx='100' cy='100' rx='40' ry='1.7' transform='rotate(45 100 100)'/><ellipse cx='100' cy='100' rx='40' ry='1.7' transform='rotate(-45 100 100)'/></g></svg>") center/contain no-repeat;
+  mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff'/><stop offset='.35' stop-color='%23fff' stop-opacity='.75'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><ellipse cx='100' cy='100' rx='98' ry='2.6'/><ellipse cx='100' cy='100' rx='2.6' ry='74'/><ellipse cx='100' cy='100' rx='40' ry='1.7' transform='rotate(45 100 100)'/><ellipse cx='100' cy='100' rx='40' ry='1.7' transform='rotate(-45 100 100)'/></g></svg>") center/contain no-repeat;
+  animation:glintRays 4.6s ease-in-out var(--d) infinite;
+}
+.body-point[data-topic="vision"]{--d:-1.3s}
+.body-point[data-topic="balance"]{--d:-2.9s}
+.body-point[data-topic="heart"]{--d:-3.7s}
+.body-point[data-topic="bones"]{--d:-.7s}
+.body-point[data-topic="hands"]{--d:-2.1s}
+.body-point:hover,.body-point:focus-visible{--s:1.3}
+@keyframes glintCore{
+  0%,100%{opacity:.72;transform:scale(.86)}
+  50%{opacity:1;transform:scale(1.06)}
+}
+@keyframes glintRays{
+  0%,100%{opacity:.5;transform:rotate(-7deg) scale(.7)}
+  50%{opacity:1;transform:rotate(5deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){ .body-point::before,.body-point::after{animation:none} }
 .body-point .tip{
   position:absolute;top:50%;
   width:max-content;max-width:200px;
@@ -356,7 +379,7 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .body-point .tip strong{display:block;font-weight:700;margin-bottom:4px;color:var(--navy)}
 /* Tooltip a la derecha del punto */
 .body-point[data-tip-side="right"] .tip{
-  left:170%;transform:translateY(-50%) translateX(-6px);
+  left:calc(100% + 2px);transform:translateY(-50%) translateX(-6px);
 }
 .body-point[data-tip-side="right"] .tip::after{
   content:"";position:absolute;top:50%;right:100%;transform:translateY(-50%);
@@ -364,7 +387,7 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 }
 /* Tooltip a la izquierda del punto */
 .body-point[data-tip-side="left"] .tip{
-  right:170%;transform:translateY(-50%) translateX(6px);
+  right:calc(100% + 2px);transform:translateY(-50%) translateX(6px);
 }
 .body-point[data-tip-side="left"] .tip::after{
   content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);
@@ -378,15 +401,23 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .body-point[data-tip-side="left"]:hover .tip,
 .body-point[data-tip-side="left"]:focus .tip{transform:translateY(-50%) translateX(0)}
 .body-point:hover,.body-point:focus{z-index:9;outline:none}
+.body-point:focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px}
 
 @media(max-width:860px){
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .astro-scene{height:420px;order:2}
-  #astroBody{width:340px;height:369px}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:52px}
+  /* en pantallas estrechas el astronauta flota debajo del texto, no encima */
+  #astroBody{width:340px;height:369px;left:62%;top:auto;bottom:-170px}
+  .hero-copy .msim-open{position:relative;z-index:5}
   .body-point .tip{max-width:150px;font-size:.7rem}
+  .body-point{width:26px;height:26px}
+  .body-point::before{width:36px;height:36px}
+  .body-point::after{width:74px;height:74px}
 }
 @media(max-width:480px){
-  #astroBody{width:280px;height:304px}
+  #astroBody{width:250px;height:271px;left:64%;bottom:-126px}
+}
+@media(max-width:480px) and (max-height:720px){
+  #astroBody{width:190px;height:206px;left:70%;bottom:-96px}
 }
 
 
@@ -459,7 +490,7 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 #astroBody .fx .fx-halo{ left:70%; top:14%; width:26%; height:26%; transform:translate(-50%,-50%); box-shadow:0 0 40px 18px var(--halo,transparent); opacity:var(--halo-on,1) }
 #astroBody .fx:not([style]) .fx-halo{ opacity:0 }
 #astroBody .fx .fx-rad{ position:absolute; inset:0; width:100%; height:100% }
-.body-point.lv1{ background:#ffd166 } .body-point.lv2{ background:#ff6e5a; transform:translate(-50%,-50%) scale(1.25) }
+.body-point.lv1{ --g:255,209,102 } .body-point.lv2{ --g:255,110,90; --s:1.3 }
 @media(max-width:860px){ .msim{ max-height:62vh } .ms-cols{ grid-template-columns:1fr } }
 /* ============================================================
    VENTANAS FLOTANTES (tarjeta NASA + ISS)
@@ -1320,9 +1351,9 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
 <!-- ============ HERO + INFOGRAFÍA ============ -->
 <section class="hero wrap page-section active" id="cuerpo">
   <div class="hero-copy">
-    <h1 data-i18n-html="heroTitle">What happens to a <em>human</em> body when it leaves Earth</h1>
+    <h1 data-i18n-html="heroTitle">What happens to a <em>human</em> body when it leaves Earth?</h1>
     <p class="lede" data-i18n="heroLede">In microgravity, the body completely reorganises itself within&nbsp;hours.</p>
-    <span class="hero-hint"><span class="dot"></span><span data-i18n="heroHint">Tap the points to find out · drag to move</span></span>
+    <span class="hero-hint"><span class="dot"></span><span data-i18n="heroHint">Tap the glints to find out · drag to move</span></span>
     <button class="msim-open" id="msimOpen"><b>▶</b><span>Simulate a mission</span></button>
     <div class="msim" id="msim" hidden></div>
   </div>
@@ -1349,10 +1380,10 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
       <button class="body-point" style="left:57%;top:33%" data-tip-side="left" tabindex="0" aria-label="Heart" data-topic="heart">
         <span class="tip"><strong data-i18n="bp3t">A "lazy" heart</strong><span data-i18n="bp3b">Pumping without gravity is easier: the heart becomes rounder and loses muscle mass if it isn't trained.</span></span>
       </button>
-      <button class="body-point" style="left:30%;top:60%" data-tip-side="right" tabindex="0" aria-label="Bones" data-topic="bones">
+      <button class="body-point" style="left:35%;top:50.5%" data-tip-side="right" tabindex="0" aria-label="Bones" data-topic="bones">
         <span class="tip"><strong data-i18n="bp4t">Bones &amp; muscle</strong><span data-i18n="bp4b">Up to 1–2% of bone mass is lost per month. That's why crews train 2h a day strapped to machines.</span></span>
       </button>
-      <button class="body-point" style="left:90%;top:60%" data-tip-side="left" tabindex="0" aria-label="Hands" data-topic="hands">
+      <button class="body-point" style="left:93.5%;top:57%" data-tip-side="left" tabindex="0" aria-label="Hands" data-topic="hands">
         <span class="tip"><strong data-i18n="bp6t">Hands &amp; fine motor control</strong><span data-i18n="bp6b">Stiff pressurised gloves cut grip strength and cause fingernail injuries; dexterity is a major spacesuit design challenge.</span></span>
       </button>
     </div>
@@ -1698,9 +1729,9 @@ const I18N = {
     litNote:"Open-access links where available. Titles and journals are real references; some may require institutional access.",
     navBody:"to think",navBecome:"to learn",navVoices:"to follow",navTour:"to travel",navMissions:"Missions",navNews:"to wonder",navKnow:"to explore",
     heroEyebrow:"Psychology & physiology of space",
-    heroTitle:'What happens to a <em>human</em> body when it leaves Earth',
+    heroTitle:'What happens to a <em>human</em> body when it leaves Earth?',
     heroLede:"In microgravity, the body completely reorganises itself within hours.",
-    heroHint:"Tap the points to find out · drag to move",
+    heroHint:"Tap the glints to find out · drag to move",
     sceneLabel:"Microgravity · adaptation module",
     bp1t:"Fluid shift to the head",bp1b:'Without gravity, nearly 2 litres of fluid move up to the torso and face — the classic "puffy face, bird legs" effect.',
     bp2t:"Eye pressure & vision",bp2b:"The displaced fluid presses on the optic nerve. Many astronauts return with altered vision (SANS syndrome).",
@@ -1804,9 +1835,9 @@ const I18N = {
     litNote:"Enlaces de acceso abierto cuando es posible. Los títulos y revistas son referencias reales; algunos pueden requerir acceso institucional.",
     navBody:"para pensar",navBecome:"para ser",navVoices:"para escuchar",navTour:"para viajar",navMissions:"Misiones",navNews:"para soñar",navKnow:"para explorar",
     heroEyebrow:"Psicología y fisiología del espacio",
-    heroTitle:'Qué le pasa a un cuerpo <em>humano</em> cuando deja la Tierra',
+    heroTitle:'¿Qué le pasa a un cuerpo <em>humano</em> cuando deja la Tierra?',
     heroLede:"Sin gravedad que lo ancle, el organismo se reorganiza por completo en cuestión de horas. Arrastra al astronauta y descubre dónde.",
-    heroHint:"Arrastra para mover · toca los puntos",
+    heroHint:"Arrastra para mover · toca los destellos",
     sceneLabel:"Microgravedad · módulo de adaptación",
     bp1t:"Fluidos hacia la cabeza",bp1b:'Sin gravedad, casi 2 litros de fluido suben al torso y la cara. Aparece el síndrome de "cara hinchada y piernas de pájaro".',
     bp2t:"Presión ocular y visión",bp2b:"El fluido desplazado presiona el nervio óptico. Muchos astronautas vuelven con la visión alterada (síndrome SANS).",
@@ -1910,9 +1941,9 @@ const I18N = {
     litNote:"Frei zugängliche Links, wo verfügbar. Titel und Zeitschriften sind echte Quellen; manche erfordern einen institutionellen Zugang.",
     navBody:"zum Denken",navBecome:"zum Werden",navVoices:"zum Zuhören",navTour:"zum Reisen",navMissions:"Missionen",navNews:"zum Träumen",navKnow:"zum Entdecken",
     heroEyebrow:"Psychologie & Physiologie des Weltraums",
-    heroTitle:'Was mit einem <em>menschlichen</em> Körper passiert, wenn er die Erde verlässt',
+    heroTitle:'Was passiert mit einem <em>menschlichen</em> Körper, wenn er die Erde verlässt?',
     heroLede:"In Mikrogravitation organisiert sich der Körper innerhalb weniger Stunden völlig neu.",
-    heroHint:"Tippe auf die Punkte · ziehen zum Bewegen",
+    heroHint:"Tippe auf die Lichtreflexe · ziehen zum Bewegen",
     sceneLabel:"Mikrogravitation · Anpassungsmodul",
     bp1t:"Flüssigkeitsverlagerung zum Kopf",bp1b:'Ohne Schwerkraft wandern fast 2 Liter Flüssigkeit in Oberkörper und Gesicht – der typische Effekt „Mondgesicht, Storchenbeine“.',
     bp2t:"Augendruck & Sehen",bp2b:"Die verlagerte Flüssigkeit drückt auf den Sehnerv. Viele Astronauten kehren mit verändertem Sehvermögen zurück (SANS-Syndrom).",
@@ -2009,9 +2040,9 @@ const I18N = {
     litNote:"Liens en libre accès lorsque c’est possible. Les titres et revues sont des références réelles ; certaines peuvent nécessiter un accès institutionnel.",
     navBody:"pour penser",navBecome:"pour devenir",navVoices:"pour écouter",navTour:"pour voyager",navMissions:"Missions",navNews:"pour rêver",navKnow:"pour explorer",
     heroEyebrow:"Psychologie et physiologie de l’espace",
-    heroTitle:'Ce qui arrive à un corps <em>humain</em> quand il quitte la Terre',
+    heroTitle:'Qu’arrive-t-il à un corps <em>humain</em> quand il quitte la Terre\u00a0?',
     heroLede:"En microgravité, le corps se réorganise entièrement en quelques heures.",
-    heroHint:"Touchez les points pour découvrir · faites glisser pour bouger",
+    heroHint:"Touchez les reflets pour découvrir · faites glisser pour bouger",
     sceneLabel:"Microgravité · module d’adaptation",
     bp1t:"Déplacement des fluides vers la tête",bp1b:'Sans gravité, près de 2 litres de fluides remontent vers le torse et le visage — l’effet classique « visage bouffi, jambes de poulet ».',
     bp2t:"Pression oculaire et vision",bp2b:"Les fluides déplacés appuient sur le nerf optique. Beaucoup d’astronautes reviennent avec une vision modifiée (syndrome SANS).",
@@ -4096,6 +4127,9 @@ void main(){
   }
 
   function buildSolar(){
+    // deja listas las texturas 4K para que la Tierra y la Luna se abran ya nítidas
+    if(!buildSolar.pre&&location.protocol!=='file:'&&!(navigator.connection&&navigator.connection.saveData)){ buildSolar.pre=true;
+      setTimeout(()=>['earth','moon'].forEach(b=>{ new Image().src='images/planets/'+b+'_4k.jpg'; }),1200); }
     const hint=tr({en:'Tap Earth, the Moon or Mars',es:'Toca la Tierra, la Luna o Marte',de:"Tippe auf Erde, Mond oder Mars",fr:"Touchez la Terre, la Lune ou Mars"});
     const MP=moonPhase(Date.now());
     const TX=(typeof INS_TEX!=='undefined')?INS_TEX:null;
@@ -4797,8 +4831,8 @@ void main(){
     earth:{list:()=>EARTH_ITEMS, kinds:EARTH_KIND, title:{en:'Earth',es:'Tierra',de:"Erde",fr:"Terre"},
       sub:{en:'Where every mission begins: agencies and analog missions',es:'Donde empieza cada misión: agencias y misiones análogas',de:"Wo jede Mission beginnt: Agenturen und Analogmissionen",fr:"Là où commence chaque mission : agences et missions analogues"},
       accent:'#7ec5ff', def:'chapea', filters:['all','agencies','analogs','active'],
-      credit:{en:'Analog missions of the last ten years (2016–2026) and the main space agencies and centres · updated Nov 2026',
-              es:'Misiones análogas de los últimos diez años (2016-2026) y principales agencias y centros espaciales · actualizado nov 2026',de:"Analogmissionen der letzten zehn Jahre (2016–2026) und die wichtigsten Raumfahrtagenturen und -zentren · Stand Nov. 2026",fr:"Missions analogues des dix dernières années (2016–2026) et principales agences et centres spatiaux · mis à jour en nov. 2026"},
+      credit:{en:'Analog missions of the last ten years (2016–2026) and the main space agencies and centres · updated Nov 2026 · Earth texture detail: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0)',
+              es:'Misiones análogas de los últimos diez años (2016-2026) y principales agencias y centros espaciales · actualizado nov 2026 · Detalle de la textura terrestre: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0)',de:"Analogmissionen der letzten zehn Jahre (2016–2026) und die wichtigsten Raumfahrtagenturen und -zentren · Stand Nov. 2026 · Details der Erdtextur: <a href=\"https://www.solarsystemscope.com/textures/\" target=\"_blank\" rel=\"noopener\">Solar System Scope</a> (CC BY 4.0)",fr:"Missions analogues des dix dernières années (2016–2026) et principales agences et centres spatiaux · mis à jour en nov. 2026 · Détail de la texture terrestre : <a href=\"https://www.solarsystemscope.com/textures/\" target=\"_blank\" rel=\"noopener\">Solar System Scope</a> (CC BY 4.0)"},
       legend:['agency','active','ended']}
   };
   const AGENCY_COL='#ffd166';
@@ -4967,19 +5001,36 @@ void main(){
     if(typeof Globe==='undefined'){ el.insertAdjacentHTML('beforeend','<div style="color:var(--ink-faint);font-size:.82rem;max-width:280px;text-align:center;padding:24px">The 3D globe needs the page to be served (host it or use a local server), not opened directly as a file.</div>'); return; }
     // Prefer embedded data-URI textures (work from file://); fall back to files.
     const TX=(typeof INS_TEX!=='undefined')?INS_TEX:null;
-    const img=body==='earth'?(TX?TX.earth:'images/earth.jpg'):body==='mars'?'images/planets/mars_2k.jpg':(TX?TX.moon:'images/moon_surface.jpg');
-    const bump=body==='earth'?(TX?TX.earthBump:'images/earth_bump.png'):body==='mars'?null:(TX?TX.moonBump:'images/moon_bump.jpg');
-    const g=Globe()(el)
-      .backgroundColor('rgba(0,0,0,0)')
+    // Las copias incrustadas (1024 px) son solo el primer fotograma o el modo file://.
+    // Servida por web: 4K al entrar y 8K al acercarse (solo pantallas/GPU grandes).
+    const web=location.protocol!=='file:', hi=body==='mars'?null:'images/planets/'+body+'_';
+    const img=body==='earth'?(TX?TX.earth:hi+'4k.jpg'):body==='mars'?'images/planets/mars_2k.jpg':(TX?TX.moon:hi+'4k.jpg');
+    const bump=body==='earth'?(TX&&!web?TX.earthBump:'images/earth_bump.png'):body==='mars'?null:(TX&&!web?TX.moonBump:'images/moon_bump.jpg');
+    const g=Globe()(el);
+    // Filtrado anisotrópico: sin él la textura se emborrona hacia el borde de la esfera
+    try{
+      const mat=g.globeMaterial(), aniso=g.renderer().capabilities.getMaxAnisotropy(); let cur=mat.map;
+      Object.defineProperty(mat,'map',{configurable:true,enumerable:true,get:()=>cur,
+        set:v=>{ if(v) v.anisotropy=aniso; const old=cur; cur=v; if(old&&old!==v&&old.dispose) old.dispose(); }});
+    }catch(e){}
+    g.backgroundColor('rgba(0,0,0,0)')
       .globeImageUrl(img)
       .bumpImageUrl(bump)
       .showAtmosphere(body!=='moon').atmosphereColor(body==='mars'?'#ff9b6b':'#7ec5ff').atmosphereAltitude(body==='mars'?0.08:0.16)
-      .showGraticules(body!=='earth');
+      .showGraticules(body==='mars');
     function size(){ g.width(el.clientWidth).height(el.clientHeight||460); }
     size();
     g.pointOfView({lat:12,lng:body==='earth'?-30:body==='mars'?100:0,altitude:fitAltitude(el,0.86)});
     const c=g.controls(); c.autoRotate=true; c.autoRotateSpeed=0.5; c.enableZoom=true; c.minDistance=140; c.maxDistance=520;
     GLOBE=g; GLOBE._body=body;
+    if(web&&hi){
+      const swap=u=>{ const im=new Image(); im.src=u;
+        return (im.decode?im.decode():new Promise((ok,no)=>{im.onload=ok;im.onerror=no;})).then(()=>{ if(GLOBE===g) g.globeImageUrl(u); }); };
+      const ready=swap(hi+'4k.jpg').catch(()=>{});
+      const big=g.renderer().capabilities.maxTextureSize>=8192&&Math.min(screen.width,screen.height)>=700&&(navigator.deviceMemory||8)>=4;
+      let asked=!big;
+      c.addEventListener('change',()=>{ if(asked||c.object.position.length()>240) return; asked=true; ready.then(()=>swap(hi+'8k.jpg')).catch(()=>{}); });
+    }
     if('ResizeObserver' in window){ GLOBE_RO=new ResizeObserver(size); GLOBE_RO.observe(el); }
   }
   function showBeacons(sites,key){
