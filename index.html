@@ -130,7 +130,7 @@ a:hover{color:var(--sky-soft)}
 body.sectioned{overflow:hidden}
 body.sectioned .page-section{display:none;position:relative}
 body.sectioned .page-section.active{
-  display:block;animation:sectionFade 1s ease-in-out both;
+  display:block;animation:sectionFade .5s ease-in-out both;
   height:calc(100vh - 72px);
   overflow-y:auto;overflow-x:hidden;
 }
@@ -169,7 +169,7 @@ nav.site a.current::after{content:"";display:block;height:2px;background:var(--s
 body.sectioned{overflow:hidden}
 body.sectioned .page-section{display:none;position:relative}
 body.sectioned .page-section.active{
-  display:block;animation:sectionFade 1s ease-in-out both;
+  display:block;animation:sectionFade .5s ease-in-out both;
   height:calc(100vh - 72px);
   overflow-y:auto;overflow-x:hidden;
 }
@@ -668,7 +668,7 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .tab-btn.active{color:var(--sky);border-bottom-color:var(--sky)}
 .tab-panel{display:none;animation:fade .4s}
 .tab-panel.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* Psicotest */
 .quiz-card{
@@ -774,6 +774,98 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .news-item .news-body h5{font-size:.95rem;font-weight:500;color:var(--ink);line-height:1.3;margin-bottom:5px}
 .news-item .news-body p{font-size:.78rem;font-weight:300}
 .news-disclaimer{font-size:.72rem;color:var(--ink-faint);margin-top:16px;font-weight:300;font-style:italic}
+
+/* ============================================================
+   TO LEARN + TO FOLLOW COMPACTAS (caben sin scroll)
+   Los espacios y tamaños dependen también del alto de la ventana (vh).
+   ============================================================ */
+#ser-astronauta.page-section,#voces.page-section{padding-top:clamp(14px,4vh,48px);padding-bottom:clamp(10px,2vh,28px)}
+#ser-astronauta .section-head,#voces .wrap>.section-head{max-width:none;margin-bottom:clamp(8px,2.2vh,24px)}
+#ser-astronauta .section-head h2,#voces .section-head h2{font-size:clamp(1.5rem,5vh,2.5rem);margin:0 0 6px}
+#ser-astronauta .section-head p,#voces .section-head p{font-size:clamp(.88rem,2.1vh,1.02rem)}
+#ser-astronauta .tabs{margin-bottom:clamp(10px,2.6vh,26px)}
+#ser-astronauta .tab-btn{padding:clamp(7px,1.4vh,12px) 16px}
+/* psicotest: pregunta a la izquierda, respuestas a la derecha */
+.quiz-card{max-width:none;padding:clamp(16px,3.4vh,36px) clamp(18px,3vw,40px)}
+.quiz-q{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,56px);margin:0}
+.quiz-bar{grid-column:1/-1;margin-bottom:clamp(12px,2.6vh,26px)}
+.quiz-progress{grid-column:1;margin-bottom:10px}
+.quiz-question{grid-column:1;margin:0;font-size:clamp(1.02rem,2.7vh,1.4rem);line-height:1.35}
+.quiz-opts{grid-column:2;grid-row:2/4;gap:clamp(7px,1.3vh,11px)}
+.quiz-opt{padding:clamp(9px,1.6vh,15px) 16px;font-size:clamp(.86rem,2vh,.95rem);line-height:1.35}
+.quiz-result{padding:0}
+/* resultado en horizontal: círculo a la izquierda, texto a la derecha */
+@media(min-width:761px){
+  .quiz-result{text-align:left;padding-left:calc(clamp(96px,19vh,150px) + clamp(24px,4vw,56px));position:relative;min-height:clamp(96px,19vh,150px)}
+  .quiz-result .result-ring{position:absolute;left:0;top:0;margin:0}
+  .quiz-result .result-text{margin-left:0;margin-right:0}
+}
+.result-ring .pct{position:relative;z-index:1;text-align:center}
+.result-ring{width:clamp(96px,19vh,150px);height:clamp(96px,19vh,150px);margin-bottom:clamp(8px,2vh,22px)}
+.result-ring .pct{font-size:clamp(1.5rem,4.4vh,2.3rem)}
+.result-ring .pct small{font-size:clamp(.44rem,1.15vh,.56rem);letter-spacing:.08em}
+.result-level{font-size:clamp(1.15rem,3vh,1.5rem);margin-bottom:clamp(4px,1.2vh,12px)}
+.result-text{max-width:80ch;font-size:clamp(.86rem,2vh,.98rem);margin-bottom:clamp(10px,2.2vh,24px)}
+#ser-astronauta .news-disclaimer{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(.66rem,1.55vh,.74rem);line-height:1.4}
+/* to follow: dos columnas de la misma altura */
+#voces .split{gap:clamp(18px,2.4vw,30px);align-items:stretch}
+#voces .x-feed{display:grid;grid-auto-rows:1fr;gap:clamp(8px,1.4vh,14px)}
+#voces .x-card{padding:clamp(9px,1.7vh,16px) 16px;display:flex;flex-direction:column;justify-content:center}
+#voces .x-card .x-head{margin-bottom:clamp(5px,1vh,10px)}
+#voces .x-card .x-avatar{width:clamp(32px,5vh,42px);height:clamp(32px,5vh,42px)}
+#voces .x-card .x-text{font-size:clamp(.8rem,1.9vh,.88rem);line-height:1.42}
+#voces .x-card .x-cta{margin-top:clamp(4px,1vh,11px);font-size:.72rem}
+#voces .news-feed{gap:0}
+#voces .news-feed .section-head{margin-bottom:clamp(6px,1.2vh,12px) !important}
+#voces .news-feed h3{font-size:clamp(1rem,2.6vh,1.25rem) !important;margin:0}
+#newsFeed{display:grid;gap:clamp(6px,1.1vh,12px);align-content:space-between;flex:1}
+#voces .news-item{padding:clamp(7px,1.3vh,14px) 14px;align-items:center}
+#voces .news-item .news-src{margin:0;width:82px;text-align:center;padding:4px 4px}
+#voces .news-item .news-body h5{font-size:clamp(.84rem,1.95vh,.95rem);margin-bottom:2px;line-height:1.25}
+#voces .news-item .news-body p{font-size:clamp(.74rem,1.65vh,.8rem);line-height:1.35}
+#voces .news-disclaimer{margin-top:clamp(5px,1.1vh,12px);font-size:clamp(.64rem,1.45vh,.72rem);line-height:1.35}
+@media(max-height:720px) and (min-width:761px){ #voces .split{align-items:start} #voces .x-feed{grid-auto-rows:auto} }
+@media(max-height:660px) and (min-width:761px){
+  #voces .x-card .x-cta{margin-top:3px} #voces .split{gap:20px}
+  #voces .news-item{padding:6px 12px} #newsFeed{gap:6px}
+}
+@media(max-width:760px){
+  /* en móvil los botones flotantes tapaban texto: aquí solo se ven en To think */
+  body:has(#ser-astronauta.active) .floating.min,body:has(#voces.active) .floating.min{display:none}
+  #ser-astronauta .section-head h2,#voces .section-head h2{font-size:1.4rem;line-height:1.2}
+  #ser-astronauta .section-head p,#voces .section-head p{font-size:.84rem;line-height:1.35}
+  .quiz-card{padding:14px 15px;border-radius:14px}
+  .quiz-q{display:block}
+  .quiz-bar{margin-bottom:10px}.quiz-progress{margin-bottom:5px;font-size:.62rem}
+  .quiz-question{margin-bottom:11px;font-size:.97rem;line-height:1.3}
+  .quiz-opts{gap:7px}.quiz-opt{padding:8px 12px;font-size:.84rem;line-height:1.28}
+  #ser-astronauta .tabs{flex-wrap:nowrap;gap:0;justify-content:space-between;margin-bottom:12px}
+  #ser-astronauta .tab-btn{padding:7px 4px;font-size:.62rem;letter-spacing:.03em;flex:1 1 auto}
+  #ser-astronauta .news-disclaimer{font-size:.6rem;line-height:1.28;margin-top:8px}
+  #ser-astronauta .res-item{padding:14px 16px}
+  /* cuentas de X: fila que se desliza con el dedo */
+  #voces .split{display:block}
+  #voces .x-feed{grid-auto-flow:column;grid-auto-rows:auto;grid-auto-columns:80%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px;scroll-padding:0 20px}
+  #voces .x-feed::-webkit-scrollbar{display:none}
+  #voces .x-card{scroll-snap-align:start;padding:11px 14px}
+  #voces .x-card .x-head{margin-bottom:6px}#voces .x-card .x-text{font-size:.8rem}#voces .x-card .x-cta{margin-top:6px}
+  #newsFeed{gap:7px}
+  #voces .news-item{padding:8px 11px;gap:11px}
+  #voces .news-item .news-src{width:66px;font-size:.5rem;letter-spacing:.05em}
+  #voces .news-item .news-body h5{font-size:.82rem;margin-bottom:1px}#voces .news-item .news-body p{font-size:.72rem;line-height:1.28}
+  #voces .news-disclaimer{font-size:.6rem;margin-top:8px}
+}
+@media(max-width:760px) and (max-height:900px){ #voces .news-item .news-body p{display:none} #voces .news-item{padding:10px 11px} }
+@media(max-width:760px) and (max-height:720px){
+  #ser-astronauta .section-head p{display:none}
+  .quiz-question{font-size:.9rem;margin-bottom:9px}
+  #ser-astronauta .section-head h2,#voces .section-head h2{font-size:1.15rem}
+  #voces .wrap>.section-head p{display:none}
+  #voces .news-item{padding:6px 11px} #newsFeed{gap:5px} #voces .news-item .news-body h5{font-size:.78rem}
+  #voces .x-feed{margin-bottom:10px} #voces .news-disclaimer{font-size:.56rem;margin-top:6px}
+  .result-ring{width:96px;height:96px} .result-ring .pct{font-size:1.5rem} .result-text{line-height:1.4}
+  .quiz-opts{gap:5px}.quiz-opt{padding:6px 11px;font-size:.78rem}
+}
 
 /* ============================================================
    STREET VIEW ISS
@@ -4127,9 +4219,9 @@ void main(){
   }
 
   function buildSolar(){
-    // deja listas las texturas 4K para que la Tierra y la Luna se abran ya nítidas
+    // deja listas las texturas 4K para que los globos se abran ya nítidos
     if(!buildSolar.pre&&location.protocol!=='file:'&&!(navigator.connection&&navigator.connection.saveData)){ buildSolar.pre=true;
-      setTimeout(()=>['earth','moon'].forEach(b=>{ new Image().src='images/planets/'+b+'_4k.jpg'; }),1200); }
+      setTimeout(()=>['earth','moon','mars'].forEach(b=>{ new Image().src='images/planets/'+b+'_4k.jpg'; }),1200); }
     const hint=tr({en:'Tap Earth, the Moon or Mars',es:'Toca la Tierra, la Luna o Marte',de:"Tippe auf Erde, Mond oder Mars",fr:"Touchez la Terre, la Lune ou Mars"});
     const MP=moonPhase(Date.now());
     const TX=(typeof INS_TEX!=='undefined')?INS_TEX:null;
@@ -5003,8 +5095,8 @@ void main(){
     const TX=(typeof INS_TEX!=='undefined')?INS_TEX:null;
     // Las copias incrustadas (1024 px) son solo el primer fotograma o el modo file://.
     // Servida por web: 4K al entrar y 8K al acercarse (solo pantallas/GPU grandes).
-    const web=location.protocol!=='file:', hi=body==='mars'?null:'images/planets/'+body+'_';
-    const img=body==='earth'?(TX?TX.earth:hi+'4k.jpg'):body==='mars'?'images/planets/mars_2k.jpg':(TX?TX.moon:hi+'4k.jpg');
+    const web=location.protocol!=='file:', hi='images/planets/'+body+'_';
+    const img=body==='earth'?(TX?TX.earth:hi+'4k.jpg'):body==='mars'?(web?'images/planets/mars.jpg':'images/planets/mars_2k.jpg'):(TX?TX.moon:hi+'4k.jpg');
     const bump=body==='earth'?(TX&&!web?TX.earthBump:'images/earth_bump.png'):body==='mars'?null:(TX&&!web?TX.moonBump:'images/moon_bump.jpg');
     const g=Globe()(el);
     // Filtrado anisotrópico: sin él la textura se emborrona hacia el borde de la esfera
@@ -5017,13 +5109,13 @@ void main(){
       .globeImageUrl(img)
       .bumpImageUrl(bump)
       .showAtmosphere(body!=='moon').atmosphereColor(body==='mars'?'#ff9b6b':'#7ec5ff').atmosphereAltitude(body==='mars'?0.08:0.16)
-      .showGraticules(body==='mars');
+      .showGraticules(false);
     function size(){ g.width(el.clientWidth).height(el.clientHeight||460); }
     size();
     g.pointOfView({lat:12,lng:body==='earth'?-30:body==='mars'?100:0,altitude:fitAltitude(el,0.86)});
     const c=g.controls(); c.autoRotate=true; c.autoRotateSpeed=0.5; c.enableZoom=true; c.minDistance=140; c.maxDistance=520;
     GLOBE=g; GLOBE._body=body;
-    if(web&&hi){
+    if(web){
       const swap=u=>{ const im=new Image(); im.src=u;
         return (im.decode?im.decode():new Promise((ok,no)=>{im.onload=ok;im.onerror=no;})).then(()=>{ if(GLOBE===g) g.globeImageUrl(u); }); };
       const ready=swap(hi+'4k.jpg').catch(()=>{});
