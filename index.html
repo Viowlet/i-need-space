@@ -254,6 +254,16 @@ nav.site a:hover{color:var(--ink)}
   .nav-toggle{display:block}
 }
 
+/* menú centrado en la ventana; logo a la izquierda e idiomas a la derecha */
+.nav-links{display:contents}
+@media(min-width:1000px){
+  header.site{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:12px}
+  nav.site{display:contents}
+  .nav-links{display:flex;align-items:center;gap:clamp(12px,1.85vw,32px);white-space:nowrap}
+  .lang-switch{justify-self:end}
+}
+@media(min-width:1000px) and (max-width:1260px){ .nav-links{gap:clamp(10px,1.2vw,15px)} nav.site .nav-links a{font-size:.72rem;letter-spacing:.03em} }
+
 /* ============================================================
    SECCIONES GENÉRICAS
    ============================================================ */
@@ -1417,12 +1427,14 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
   </div>
   <button class="nav-toggle" aria-label="Menu" id="navToggle">☰</button>
   <nav class="site" id="siteNav">
+    <div class="nav-links">
     <a href="#cuerpo" class="current" data-i18n="navBody">to think</a>
     <a href="#saber" data-i18n="navKnow">to explore</a>
     <a href="#ser-astronauta" data-i18n="navBecome">to learn</a>
     <a href="#recorrido" data-i18n="navTour">to travel</a>
     <a href="#voces" data-i18n="navVoices">to know</a>
     <a href="#newsletter" data-i18n="navNews">to wonder</a>
+    </div>
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en" title="English">EN</button><span class="lang-sep">|</span><button type="button" data-lang="es" lang="es" title="Español">ES</button><span class="lang-sep">|</span><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button><span class="lang-sep">|</span><button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
     </div>
