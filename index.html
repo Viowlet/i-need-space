@@ -875,14 +875,6 @@ section{padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px)}
 .sv-frame iframe{
   position:absolute;inset:0;width:100%;height:100%;border:0;
 }
-.sv-fallback{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:16px;text-align:center;
-  padding:30px;z-index:1;pointer-events:none;
-}
-.sv-fallback .ic{font-size:2.4rem}
-.sv-fallback p{max-width:38ch;font-size:.92rem}
-.sv-fallback .btn{pointer-events:auto}
 .sv-note{font-size:.78rem;color:var(--ink-faint);margin-top:14px;font-weight:300;font-style:italic}
 
 /* ============================================================
@@ -1751,11 +1743,6 @@ body.sectioned #recorrido.page-section.active .sv-frame #svIframe{
       <p data-i18n="tourLede">Explore the interior module by module in Street View, without leaving this page. Drag to look around and use the arrows to move.</p>
     </div>
     <div class="sv-frame" id="svFrame">
-      <div class="sv-fallback" id="svFallback" style="display:none">
-        <div class="ic">🛰️</div>
-        <p data-i18n="svFallback">The tour could not load embedded in this browser. You can open it fullscreen in Google Street View.</p>
-        <a class="btn" href="https://maps.app.goo.gl/6kBJMwBaDcw5Uz317" target="_blank" rel="noopener" data-i18n="svOpen">Open tour</a>
-      </div>
       <!-- Street View incrustado (formato embed de Google Maps, sin clave de API).
            !3f = orientación, !4f = inclinación, !5f = zoom (0 = lo más abierto posible;
            súbelo, p. ej. a 0.5 o 1, si quieres que arranque más cerca) -->
@@ -1917,8 +1904,6 @@ const I18N = {
     priv3:"Blue Origin: suborbital flights, diverse profiles",
     priv4:"Axiom: private astronauts to the ISS with their own training",
     priv5:"Emerging route: payment, sponsorship or mission-based selection",
-    svFallback:"The tour could not load embedded in this browser. You can open it fullscreen in Google Street View.",
-    svOpen:"Open tour",
     svNote:"Tour in Google Street View. If it does not load embedded in some browser, ",
     svNoteLink:"open it fullscreen here",
     footer:"Humans in space outreach"
@@ -2022,8 +2007,6 @@ const I18N = {
     priv3:"Blue Origin: vuelos suborbitales, perfiles diversos",
     priv4:"Axiom: astronautas privados a la ISS con entrenamiento propio",
     priv5:"Vía emergente: pago, patrocinio o selección por misión",
-    svFallback:"El recorrido no se ha podido cargar embebido en este navegador. Puedes abrirlo a pantalla completa en Google Street View.",
-    svOpen:"Abrir recorrido",
     svNote:"Recorrido en Google Street View. Si no carga embebido en algún navegador, ",
     svNoteLink:"ábrelo a pantalla completa aquí",
     footer:"Divulgación sobre humanos en el espacio"
@@ -2120,8 +2103,6 @@ const I18N = {
     priv3:"Blue Origin: suborbitale Flüge, vielfältige Profile",
     priv4:"Axiom: private Astronauten zur ISS mit eigenem Training",
     priv5:"Neuer Weg: Bezahlung, Sponsoring oder missionsbasierte Auswahl",
-    svFallback:"Die Tour konnte in diesem Browser nicht eingebettet geladen werden. Du kannst sie im Vollbild in Google Street View öffnen.",
-    svOpen:"Tour öffnen",
     svNote:"Tour in Google Street View. Falls sie in einem Browser nicht eingebettet lädt, ",
     svNoteLink:"hier im Vollbild öffnen",
     footer:"Vermittlung zu Menschen im All"
@@ -2218,8 +2199,6 @@ const I18N = {
     priv3:"Blue Origin : vols suborbitaux, profils variés",
     priv4:"Axiom : astronautes privés vers l’ISS avec leur propre entraînement",
     priv5:"Voie émergente : paiement, parrainage ou sélection par mission",
-    svFallback:"La visite n’a pas pu se charger intégrée dans ce navigateur. Vous pouvez l’ouvrir en plein écran dans Google Street View.",
-    svOpen:"Ouvrir la visite",
     svNote:"Visite dans Google Street View. Si elle ne se charge pas intégrée dans certains navigateurs, ",
     svNoteLink:"ouvrez-la en plein écran ici",
     footer:"Médiation sur l’humain dans l’espace"
@@ -3903,16 +3882,6 @@ const ASTRO_BIO={
   document.getElementById('astro-card').classList.add('min');
   document.getElementById('iss-window').classList.add('min');
 
-  // Street View: si el iframe no carga en ~6 s, mostrar respaldo con botón
-  (function(){
-    const ifr=document.getElementById('svIframe');
-    const fb=document.getElementById('svFallback');
-    if(!ifr||!fb)return;
-    let loaded=false;
-    ifr.addEventListener('load',()=>{loaded=true;});
-    ifr.addEventListener('error',()=>{fb.style.display='flex';});
-    setTimeout(()=>{ if(!loaded){ fb.style.display='flex'; } },6000);
-  })();
 })();
 
 /* =====================================================================
